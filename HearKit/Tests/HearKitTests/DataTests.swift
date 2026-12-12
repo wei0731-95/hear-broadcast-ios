@@ -34,6 +34,12 @@ final class TemplateTests: XCTestCase {
         XCTAssertTrue(s.contains(dest.name.zh))
         XCTAssertTrue(s.contains("15"))
         XCTAssertEqual(renderTemplate(t, p1: 250, p2: 3, station: nil, lang: .zh).contains("#250"), true)
+        // 參數段落：目的地與分鐘數要被標成重點，接起來等於整句
+        for lang in Lang.allCases {
+            let parts = renderTemplateParts(t, p1: dest.id, p2: 15, station: st.stations[0], lang: lang)
+            XCTAssertEqual(parts.map(\.text).joined(), renderTemplate(t, p1: dest.id, p2: 15, station: st.stations[0], lang: lang))
+            XCTAssertEqual(Set(parts.filter(\.emphasized).map(\.text)), [dest.name[lang], "15"], "\(lang)")
+        }
     }
 
     func testPreferredLanguage() {

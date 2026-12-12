@@ -176,10 +176,31 @@ public func paramText(_ t: BroadcastTemplate, key: String, value: Int, station: 
     }
 }
 
+/// 字幕的一段文字；`emphasized` 為參數（目的地、分鐘數、月台、出口），畫面上要突顯
+public struct TextPart: Hashable, Sendable {
+    public let text: String
+    public let emphasized: Bool
+
+    public init(_ text: String, emphasized: Bool = false) {
+        self.text = text
+        self.emphasized = emphasized
+    }
+}
+
 /// 產生某語言的字幕文字：替換 {p1}、{p2}、{station}
 public func renderTemplate(_ t: BroadcastTemplate, p1: Int, p2: Int, station: Station?, lang: Lang) -> String {
+    renderTemplateParts(t, p1: p1, p2: p2, station: station, lang: lang).map(\.text).joined()
+}
+
+/// 同 renderTemplate，但把參數切成獨立的段落，方便畫面突顯重點資訊
+public func renderTemplateParts(_ t: BroadcastTemplate, p1: Int, p2: Int, station: Station?, lang: Lang) -> [TextPart] {
     let src = t.text[lang]
-    var out = ""
+    var parts: [TextPart] = []
+    var plain = ""
+    func flush() {
+        if !plain.isEmpty { parts.append(TextPart(plain)) }
+        plain = ""
+    }
     var i = src.startIndex
     while i < src.endIndex {
         if src[i] == "{", let close = src[i...].firstIndex(of: "}") {
@@ -187,19 +208,22 @@ public func renderTemplate(_ t: BroadcastTemplate, p1: Int, p2: Int, station: St
             let isWord = !name.isEmpty && name.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "_") }
             if isWord {
                 switch name {
-                case "p1": out += paramText(t, key: "p1", value: p1, station: station, lang: lang)
-                case "p2": out += paramText(t, key: "p2", value: p2, station: station, lang: lang)
-                case "station": out += station?.name[lang] ?? ""
-                default: out += src[i...close]
+                case "p1", "p2":
+                    flush()
+                    let text = paramText(t, key: name, value: name == "p1" ? p1 : p2, station: station, lang: lang)
+                    if !text.isEmpty { parts.append(TextPart(text, emphasized: true)) }
+                case "station": plain += station?.name[lang] ?? ""
+                default: plain += src[i...close]
                 }
                 i = src.index(after: close)
                 continue
             }
         }
-        out.append(src[i])
+        plain.append(src[i])
         i = src.index(after: i)
     }
-    return out
+    flush()
+    return parts
 }
 
 /// 一則字幕的譯文
@@ -209,11 +233,14 @@ public struct Translation: Hashable, Sendable {
     public let needsReview: Bool
     /// 是否為原文
     public let original: Bool
+    /// 分段文字（參數段要突顯）；接起來等於 text
+    public let parts: [TextPart]
 
-    public init(text: String, needsReview: Bool, original: Bool) {
+    public init(text: String, needsReview: Bool, original: Bool, parts: [TextPart]? = nil) {
         self.text = text
         self.needsReview = needsReview
         self.original = original
+        self.parts = parts ?? [TextPart(text)]
     }
 }
 
@@ -233,9 +260,10 @@ public struct PackTranslator {
             return Translation(text: s, needsReview: false, original: true)
         case let .template(_, id, p1, p2):
             guard let t = pack.template(id) else { return nil }
+            let parts = renderTemplateParts(t, p1: p1, p2: p2, station: station, lang: lang)
             return Translation(
-                text: renderTemplate(t, p1: p1, p2: p2, station: station, lang: lang),
-                needsReview: t.needsReview[lang], original: lang == .zh)
+                text: parts.map(\.text).joined(),
+                needsReview: t.needsReview[lang], original: lang == .zh, parts: parts)
         }
     }
 

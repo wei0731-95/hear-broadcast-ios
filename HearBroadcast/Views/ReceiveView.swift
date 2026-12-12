@@ -1,4 +1,4 @@
-// 乘客主畫面：一鍵開始接收 → 字幕看板、月台判斷、本次接收紀錄。
+// 乘客主畫面：一鍵開始接收 → 最新廣播看板（最上面、最大）、一行接收狀態、較早的廣播。
 
 import HearKit
 import SwiftUI
@@ -13,16 +13,20 @@ struct ReceiveView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
+                    // 接收中：狀態縮成一行，最新廣播放最上面
                     if receiver.isPassengerRunning {
-                        StatusCard()
+                        StatusBar()
+                        notices
+                        SubtitleBoard()
                     } else {
+                        if receiver.latest != nil { SubtitleBoard() }
                         StartCard()
+                        notices
                     }
-                    notices
-                    SubtitleBoard()
-                    if !receiver.session.isEmpty { sessionList }
+                    if !earlier.isEmpty { earlierList }
                 }
                 .padding()
+                .animation(.smooth, value: receiver.flashToken)
             }
             .background(Color(.systemGroupedBackground))
             .navigationTitle("聽見廣播")
@@ -53,22 +57,30 @@ struct ReceiveView: View {
         }
     }
 
-    private var sessionList: some View {
+    /// 看板以外、較早收到的廣播
+    private var earlier: [Announcement] {
+        Array(receiver.session.filter { $0.id != receiver.latest?.id }.prefix(20))
+    }
+
+    private var earlierList: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("本次接收")
-                .font(.headline)
+            Text("較早的廣播")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .padding(.leading, 4)
             VStack(spacing: 0) {
-                ForEach(receiver.session.prefix(20)) { a in
+                ForEach(earlier) { a in
                     AnnouncementRow(
                         msg: a.msg, at: a.at, emergency: a.meta.emergency, shown: a.shown,
-                        translation: receiver.render(a.msg, settings.lang))
+                        translation: receiver.render(a.msg, settings.lang), dimmed: true)
                         .padding(.horizontal)
                         .padding(.vertical, 10)
-                    if a.id != receiver.session.prefix(20).last?.id { Divider().padding(.leading) }
+                    if a.id != earlier.last?.id { Divider().padding(.leading) }
                 }
             }
             .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 12))
         }
+        .transition(.opacity)
     }
 }
 
@@ -123,44 +135,75 @@ private struct StartCard: View {
     }
 }
 
-// MARK: - 接收狀態
+// MARK: - 接收狀態（一行，點一下展開）
 
-private struct StatusCard: View {
+private struct StatusBar: View {
     @Environment(ReceiverService.self) private var receiver
     @Environment(AppSettings.self) private var settings
     @Environment(TemplateStore.self) private var templates
+    @State private var expanded = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Label {
-                    Text(receiver.isDemo ? "示範模式" : "正在接收月台廣播").font(.headline)
-                } icon: {
-                    Image(systemName: "waveform")
-                        .symbolEffect(.variableColor.iterative, isActive: !receiver.interrupted)
-                        .foregroundStyle(.green)
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: 10) {
+                Button {
+                    withAnimation(.snappy) { expanded.toggle() }
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "waveform")
+                            .symbolEffect(.variableColor.iterative, isActive: !receiver.interrupted)
+                            .foregroundStyle(.green)
+                        Text(receiver.isDemo ? "示範模式" : "接收中")
+                            .fontWeight(.semibold)
+                        Text(summary)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                        Image(systemName: "chevron.down")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.tertiary)
+                            .rotationEffect(.degrees(expanded ? 180 : 0))
+                        Spacer(minLength: 0)
+                    }
+                    .contentShape(.rect)
                 }
-                Spacer()
+                .buttonStyle(.plain)
+                .accessibilityHint(Text(expanded ? "收合接收細節" : "展開接收細節"))
                 Button(role: .destructive) { receiver.stop() } label: { Text("停止") }
                     .buttonStyle(.bordered)
+                    .controlSize(.small)
             }
-            Divider()
-            LabeledContent("月台") {
-                Text(receiver.statusLine).bold()
-            }
-            LabeledContent("車站") {
-                Text(stationName).bold()
-            }
-            LabeledContent("頻段") {
-                Text(receiver.locked.map { String(localized: "已鎖定 \(bandLabel($0))") } ?? String(localized: "掃描中"))
-                    .bold()
-                    .foregroundStyle(receiver.locked?.isLowBand == true ? .orange : .primary)
+            if expanded {
+                VStack(spacing: 8) {
+                    Divider().padding(.vertical, 4)
+                    LabeledContent("月台") { Text(receiver.statusLine) }
+                    LabeledContent("車站") { Text(stationName) }
+                    LabeledContent("頻段") {
+                        Text(receiver.locked.map { String(localized: "已鎖定 \(bandLabel($0))") } ?? String(localized: "掃描中"))
+                            .foregroundStyle(receiver.locked?.isLowBand == true ? .orange : .secondary)
+                    }
+                }
+                .padding(.top, 4)
+                .transition(.opacity.combined(with: .move(edge: .top)))
             }
         }
         .font(.subheadline)
-        .padding()
-        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 16))
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 14))
         .accessibilityElement(children: .contain)
+    }
+
+    /// 一行摘要：「第 1 月台・示範站」
+    private var summary: String {
+        var parts: [String] = []
+        if let p = receiver.currentPlatform { parts.append(platformLabel(p)) }
+        if let s = templates.station(receiver.stationId) {
+            parts.append(s.name[settings.lang])
+        } else if let id = receiver.stationId {
+            parts.append("#\(id)")
+        }
+        if parts.isEmpty { return receiver.locked == nil ? String(localized: "搜尋訊號中") : String(localized: "等待廣播") }
+        return parts.joined(separator: "・")
     }
 
     private var stationName: String {
@@ -172,10 +215,16 @@ private struct StatusCard: View {
 
 // MARK: - 字幕看板
 
+/// 品牌藍（與 App 圖示、AccentColor 一致）
+let brandBlue = Color(red: 0.12, green: 0.30, blue: 0.60)
+
+/// 新廣播「NEW」標籤顯示的秒數
+private let FRESH_SECONDS: TimeInterval = 30
+
 struct SubtitleBoard: View {
     @Environment(ReceiverService.self) private var receiver
     @Environment(AppSettings.self) private var settings
-    @State private var highlight = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var textFont: Font {
         switch settings.fontSize {
@@ -186,69 +235,161 @@ struct SubtitleBoard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 10) {
-                if let a = receiver.latest {
-                    PlatformBadge(platform: a.msg.platform, emergency: a.meta.emergency)
-                    Text(a.msg.platform == 0 ? "最新廣播" : "月台・最新廣播")
-                        .font(.subheadline.weight(.semibold))
-                    Spacer()
-                    Text(a.at, format: .dateTime.hour().minute())
-                        .font(.subheadline.monospacedDigit())
+        // 動畫閉包不在主執行緒上，先把值取出來
+        let reduceMotion = reduceMotion
+        let tint = tint
+        TimelineView(.periodic(from: .now, by: 5)) { ctx in
+            card(now: ctx.date)
+        }
+        .keyframeAnimator(initialValue: Pulse(), trigger: receiver.flashToken) { content, v in
+            content
+                .scaleEffect(reduceMotion ? 1 : v.scale)
+                .overlay {
+                    RoundedRectangle(cornerRadius: 20)
+                        .fill(tint.opacity(v.flash))
+                        .allowsHitTesting(false)
+                }
+        } keyframes: { _ in
+            // 放大彈一下＋閃三次；減少動態效果時只柔和地亮一次
+            KeyframeTrack(\.scale) {
+                SpringKeyframe(1.03, duration: 0.18)
+                SpringKeyframe(1.0, duration: 0.5, spring: .bouncy)
+            }
+            KeyframeTrack(\.flash) {
+                if reduceMotion {
+                    LinearKeyframe(0.15, duration: 0.3)
+                    LinearKeyframe(0, duration: 0.9)
                 } else {
-                    Text("最新廣播").font(.subheadline.weight(.semibold))
-                    Spacer()
+                    LinearKeyframe(0.2, duration: 0.1)
+                    LinearKeyframe(0, duration: 0.25)
+                    LinearKeyframe(0.2, duration: 0.1)
+                    LinearKeyframe(0, duration: 0.25)
+                    LinearKeyframe(0.2, duration: 0.1)
+                    LinearKeyframe(0, duration: 0.6)
                 }
             }
-            .foregroundStyle(.white)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 10)
-            .background(boardHeader)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(Text("字幕看板"))
+        .accessibilityValue(Text(receiver.latest.map { receiver.render($0.msg, settings.lang).text } ?? ""))
+    }
 
-            VStack(alignment: .leading, spacing: 10) {
-                if let a = receiver.latest {
-                    let tr = receiver.render(a.msg, settings.lang)
-                    Text(tr.text)
+    private struct Pulse {
+        var scale = 1.0
+        var flash = 0.0
+    }
+
+    private var isEmergency: Bool { receiver.latest?.meta.emergency == true }
+    private var tint: Color { isEmergency ? .red : brandBlue }
+
+    private func card(now: Date) -> some View {
+        let fresh = receiver.latest.map { now.timeIntervalSince($0.at) < FRESH_SECONDS } ?? false
+        return VStack(alignment: .leading, spacing: 14) {
+            header(now: now, fresh: fresh)
+            if let a = receiver.latest {
+                let tr = receiver.render(a.msg, settings.lang)
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(caption(tr))
                         .font(textFont)
+                        .lineSpacing(4)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .fixedSize(horizontal: false, vertical: true)
                         .environment(\.locale, Locale(identifier: settings.lang.tag))
                     Text(metaLine(a, tr))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
-                } else {
-                    Text("等待廣播中")
-                        .font(textFont)
-                        .foregroundStyle(.tertiary)
-                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
+                .id(a.id)
+                .transition(
+                    reduceMotion
+                        ? .opacity
+                        : .asymmetric(insertion: .move(edge: .top).combined(with: .opacity), removal: .opacity))
+            } else {
+                Text("等待廣播中")
+                    .font(textFont)
+                    .foregroundStyle(.tertiary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(16)
-            .frame(minHeight: 140, alignment: .topLeading)
         }
-        .background(Color(.secondarySystemGroupedBackground))
-        .overlay(Color.yellow.opacity(highlight ? 0.25 : 0).allowsHitTesting(false))
-        .clipShape(.rect(cornerRadius: 16))
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel(Text("字幕看板"))
-        .accessibilityValue(Text(receiver.latest.map { receiver.render($0.msg, settings.lang).text } ?? ""))
-        .onChange(of: receiver.flashToken) {
-            highlight = true
-            withAnimation(.easeOut(duration: 1.2)) { highlight = false }
+        .padding(18)
+        .frame(maxWidth: .infinity, minHeight: 170, alignment: .topLeading)
+        .background(
+            isEmergency ? Color.red.opacity(0.08) : Color(.secondarySystemGroupedBackground),
+            in: .rect(cornerRadius: 20))
+        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 20))
+        .overlay {
+            // 新廣播外框亮起，30 秒後淡掉
+            RoundedRectangle(cornerRadius: 20)
+                .strokeBorder(tint.opacity(fresh || isEmergency ? 0.9 : 0), lineWidth: 2)
+                .animation(.easeOut(duration: 0.8), value: fresh)
         }
+        .clipShape(.rect(cornerRadius: 20))
     }
 
-    private var boardHeader: Color {
-        receiver.latest?.meta.emergency == true ? .red : Color(red: 0.12, green: 0.30, blue: 0.60)
+    @ViewBuilder private func header(now: Date, fresh: Bool) -> some View {
+        HStack(spacing: 8) {
+            if let a = receiver.latest {
+                PlatformBadge(platform: a.msg.platform, emergency: a.meta.emergency)
+                Text(a.meta.emergency ? String(localized: "緊急廣播") : platformLabel(a.msg.platform))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(a.meta.emergency ? .red : .primary)
+                if fresh {
+                    Text("NEW")
+                        .font(.caption2.weight(.heavy))
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 3)
+                        .foregroundStyle(.white)
+                        .background(tint, in: .capsule)
+                        .transition(.scale.combined(with: .opacity))
+                        .accessibilityLabel(Text("新廣播"))
+                }
+                Spacer(minLength: 0)
+                Text(relativeTime(a.at, now: now))
+                    .font(.subheadline.monospacedDigit())
+                    .foregroundStyle(fresh ? tint : .secondary)
+                    .contentTransition(.numericText())
+            } else {
+                Image(systemName: "text.bubble")
+                    .foregroundStyle(.secondary)
+                Text("最新廣播")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                Spacer(minLength: 0)
+            }
+        }
+        .animation(.snappy, value: fresh)
+    }
+
+    /// 參數（目的地、分鐘數、月台、出口）用品牌色粗體加淡底色標出
+    private func caption(_ tr: Translation) -> AttributedString {
+        var out = AttributedString()
+        for p in tr.parts {
+            var piece = AttributedString(p.text)
+            if p.emphasized {
+                piece.foregroundColor = tint
+                piece.backgroundColor = tint.opacity(0.12)
+                piece.font = textFont.weight(.heavy)
+            }
+            out += piece
+        }
+        return out
     }
 
     private func metaLine(_ a: Announcement, _ tr: Translation) -> String {
-        var parts = [platformLabel(a.msg.platform)]
+        var parts = [a.at.formatted(date: .omitted, time: .shortened)]
         parts.append(a.meta.fixed > 0 ? String(localized: "自動修正 \(a.meta.fixed) 個錯誤") : String(localized: "無錯誤"))
         if a.meta.combined { parts.append(String(localized: "重送合併")) }
         if tr.needsReview { parts.append(String(localized: "翻譯待校對")) }
         return parts.joined(separator: "・")
     }
+}
+
+/// 「剛剛」「3 分鐘前」；超過一小時顯示時刻
+func relativeTime(_ at: Date, now: Date) -> String {
+    let s = max(0, now.timeIntervalSince(at))
+    if s < 60 { return String(localized: "剛剛") }
+    if s < 3600 { return String(localized: "\(Int(s / 60)) 分鐘前") }
+    return at.formatted(date: .omitted, time: .shortened)
 }
 
 struct PlatformBadge: View {
@@ -267,8 +408,8 @@ struct PlatformBadge: View {
         }
         .frame(minWidth: 30, minHeight: 30)
         .padding(.horizontal, platform == 0 && !emergency ? 6 : 0)
-        .foregroundStyle(emergency ? .white : Color(red: 0.12, green: 0.30, blue: 0.60))
-        .background(emergency ? Color.red.opacity(0.6) : Color.yellow, in: .capsule)
+        .foregroundStyle(emergency ? .white : brandBlue)
+        .background(emergency ? Color.red : Color.yellow, in: .capsule)
         .accessibilityLabel(Text(emergency ? String(localized: "緊急廣播") : platformLabel(platform)))
     }
 }
@@ -282,6 +423,8 @@ struct AnnouncementRow: View {
     let shown: Bool
     let translation: Translation
     var showDate = false
+    /// 接收頁「較早的廣播」：字小一點、顏色淡一點，讓看板更突出
+    var dimmed = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -295,8 +438,8 @@ struct AnnouncementRow: View {
                         .background(.red, in: .capsule)
                 }
                 Text(translation.text)
-                    .font(.body)
-                    .foregroundStyle(shown ? .primary : .secondary)
+                    .font(dimmed ? .subheadline : .body)
+                    .foregroundStyle(shown && !dimmed ? .primary : .secondary)
             }
             HStack(spacing: 4) {
                 Text(at, format: showDate ? .dateTime.month().day().hour().minute() : .dateTime.hour().minute().second())
@@ -305,7 +448,7 @@ struct AnnouncementRow: View {
                 if translation.needsReview { Text("・翻譯待校對") }
             }
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(dimmed ? .tertiary : .secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)

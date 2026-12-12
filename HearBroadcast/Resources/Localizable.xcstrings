@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "zh-Hant",
   "strings": {
+    "%lld 分鐘前": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min ago"
+          }
+        }
+      }
+    },
     "16～22 kHz 即時頻譜": {
       "localizations": {
         "en": {
@@ -27,6 +37,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Built-in"
+          }
+        }
+      }
+    },
+    "NEW": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NEW"
           }
         }
       }
@@ -187,6 +207,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clear all"
+          }
+        }
+      }
+    },
+    "剛剛": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Just now"
           }
         }
       }
@@ -357,6 +387,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not yet received"
+          }
+        }
+      }
+    },
+    "展開接收細節": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show listening details"
           }
         }
       }
@@ -611,6 +651,16 @@
         }
       }
     },
+    "搜尋訊號中": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching for signal"
+          }
+        }
+      }
+    },
     "收到其他車站（#%lld）的訊號，已忽略。": {
       "localizations": {
         "en": {
@@ -621,12 +671,22 @@
         }
       }
     },
-    "收到緊急廣播時，每 1.6 秒強烈震動一次，直到按下「我知道了」或停止接收。鎖定螢幕時的震動是實驗功能，iOS 不保證每支手機都有效，無效時仍會收到通知。關閉持續震動時，只會震動一次。": {
+    "收到緊急廣播時，每 1.6 秒強烈震動一次，直到按下「我知道了」或停止接收，最多震 5 分鐘。鎖定螢幕時的震動是實驗功能，iOS 不保證每支手機都有效，無效時仍會收到通知。關閉持續震動時，只會震動一次。": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "When an emergency announcement arrives, the phone vibrates strongly every 1.6 s until you tap “I understand” or stop listening. Vibrating while locked is experimental: iOS doesn’t guarantee it works on every phone, and you still get a notification if it doesn’t. With continuous vibration off, the phone vibrates once."
+            "value": "When an emergency announcement arrives, the phone vibrates strongly every 1.6 s until you tap “I understand” or stop listening, for up to 5 minutes. Vibrating while locked is experimental: iOS doesn’t guarantee it works on every phone, and you still get a notification if it doesn’t. With continuous vibration off, the phone vibrates once."
+          }
+        }
+      }
+    },
+    "收合接收細節": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide listening details"
           }
         }
       }
@@ -637,6 +697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Listening was interrupted by the system (e.g. a call) and will resume automatically."
+          }
+        }
+      }
+    },
+    "新廣播": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New announcement"
           }
         }
       }
@@ -1011,6 +1081,16 @@
         }
       }
     },
+    "等待廣播": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for announcements"
+          }
+        }
+      }
+    },
     "等待廣播中": {
       "localizations": {
         "en": {
@@ -1297,6 +1377,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "While a station’s existing speakers play an announcement, they also send high-frequency sound that people can’t hear (19.5–20.35 kHz). Your phone decodes it and shows captions in Chinese, English, Japanese, Korean, Taiwanese and Hakka, so Deaf and hard-of-hearing travellers and visitors can “see” announcements."
+          }
+        }
+      }
+    },
+    "較早的廣播": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earlier announcements"
           }
         }
       }

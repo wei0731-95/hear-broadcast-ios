@@ -58,21 +58,24 @@ enum Haptics {
 
 // MARK: - 緊急持續震動
 
-/// 緊急廣播：每 1.6 秒震一輪（長－短停－長），直到按「我知道了」。
+/// 緊急廣播：每 1.6 秒震一輪（長－短停－長），直到按「我知道了」，最多 5 分鐘（手機放口袋忘了關時不會一直耗電）。
 /// 前景用 Core Haptics（強度最大）；鎖定螢幕或在背景時 Core Haptics 不會動作，
 /// 改用系統震動（實驗做法：靠接收中持續錄音讓 App 保持執行，iOS 沒有正式保證一定會震）。
 @MainActor
 final class EmergencyAlarm {
     static let period: TimeInterval = 1.6
+    static let maxDuration: TimeInterval = 5 * 60
 
     private var timer: Timer?
     private var allowBackground = true
+    private var startedAt = Date.distantPast
     private(set) var isActive = false
 
     func start(background: Bool) {
         allowBackground = background
         guard !isActive else { return }
         isActive = true
+        startedAt = .now
         alarmLog.info("emergency vibration start (background: \(background, privacy: .public))")
         tick()
         timer = Timer.scheduledTimer(withTimeInterval: Self.period, repeats: true) { [weak self] _ in
@@ -88,6 +91,11 @@ final class EmergencyAlarm {
     }
 
     private func tick() {
+        guard Date.now.timeIntervalSince(startedAt) < Self.maxDuration else {
+            alarmLog.info("emergency vibration reached 5 min limit")
+            stop()
+            return
+        }
         alarmLog.debug("tick")
         if UIApplication.shared.applicationState == .active {
             Haptics.emergencyBurst()
