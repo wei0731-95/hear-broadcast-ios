@@ -62,7 +62,7 @@
 		12A59B68217E32952963878D /* DiagnosticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticsView.swift; sourceTree = "<group>"; };
 		17D8BD3F36F2C858CEA07185 /* BroadcastLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BroadcastLiveActivity.swift; sourceTree = "<group>"; };
 		21670ED7BDBB1D92F9FE8723 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
-		2214BFC4C6D31ABF0E7E2123 /* HearBroadcast.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HearBroadcast.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2214BFC4C6D31ABF0E7E2123 /* HearBroadcast.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HearBroadcast.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D1572F5D3E19E743E0F60E6 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
 		330C456996914FBE2B5AE5BA /* HearBroadcastApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HearBroadcastApp.swift; sourceTree = "<group>"; };
 		3E404E274BF1374F8F856864 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
@@ -73,7 +73,7 @@
 		86D55E56248715023ADD9081 /* Alerts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Alerts.swift; sourceTree = "<group>"; };
 		86E9B2B1F21AD500BF746A7E /* template-pack.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "template-pack.json"; sourceTree = "<group>"; };
 		8CF67B17F296705BFB47A736 /* AdvancedSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedSheet.swift; sourceTree = "<group>"; };
-		8FCBD5DE668446162B13DB53 /* HearBroadcastWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = HearBroadcastWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		8FCBD5DE668446162B13DB53 /* HearBroadcastWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HearBroadcastWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		978997A9FB41A842C60C93DD /* stations.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = stations.json; sourceTree = "<group>"; };
 		A498833E4293319C2399F518 /* HistoryRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryRecord.swift; sourceTree = "<group>"; };
 		BFE996E5924DE0CFF5D94EE3 /* EmergencyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmergencyView.swift; sourceTree = "<group>"; };
@@ -83,7 +83,7 @@
 		DC1600370BD789D9CA4A1D3C /* TemplateStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateStore.swift; sourceTree = "<group>"; };
 		E50996C36395A2BB81EF07EA /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		EBB833E6AA650854366D2D49 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		F3E9E29FED2D8D5A75E3F42C /* HearKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = HearKit; path = HearKit; sourceTree = SOURCE_ROOT; };
+		F3E9E29FED2D8D5A75E3F42C /* HearKit */ = {isa = PBXFileReference; lastKnownFileType = folder; path = HearKit; sourceTree = SOURCE_ROOT; };
 		F596C7E7106B792748A95821 /* MicCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicCapture.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -435,6 +435,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = MTYCJX5U3V;
 				INFOPLIST_FILE = HearBroadcast/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -452,6 +453,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = MTYCJX5U3V;
 				INFOPLIST_FILE = HearBroadcast/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -466,6 +468,7 @@
 		7CF4838921CDC492EE535CC1 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				DEVELOPMENT_TEAM = MTYCJX5U3V;
 				INFOPLIST_FILE = HearBroadcastWidget/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -543,6 +546,7 @@
 		A0AE8D6F078DD98988B84B13 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				DEVELOPMENT_TEAM = MTYCJX5U3V;
 				INFOPLIST_FILE = HearBroadcastWidget/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

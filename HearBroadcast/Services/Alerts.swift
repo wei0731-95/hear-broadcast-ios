@@ -6,6 +6,9 @@ import CoreHaptics
 import Foundation
 import UIKit
 import UserNotifications
+import os
+
+private let alarmLog = Logger(subsystem: "com.hearbroadcast.app", category: "alarm")
 
 // MARK: - 觸覺回饋
 
@@ -17,8 +20,17 @@ enum Haptics {
         UINotificationFeedbackGenerator().notificationOccurred(.success)
     }
 
-    /// 緊急廣播：與網頁版相同的節奏 400-200-400-200-800 ms，強度最大
+    /// 持續震動的一輪：400 ms 震、200 ms 停、400 ms 震（之後停 600 ms 由計時器控制）
+    static func emergencyBurst() {
+        play([(0.0, 0.4), (0.6, 0.4)])
+    }
+
+    /// 緊急廣播（只震一次）：與網頁版相同的節奏 400-200-400-200-800 ms，強度最大
     static func emergency() {
+        play([(0.0, 0.4), (0.6, 0.4), (1.2, 0.8)])
+    }
+
+    private static func play(_ segments: [(Double, Double)]) {
         guard CHHapticEngine.capabilitiesForHardware().supportsHaptics else {
             AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
             return
@@ -33,13 +45,57 @@ enum Haptics {
                 CHHapticEventParameter(parameterID: .hapticIntensity, value: 1),
                 CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.8),
             ]
-            let events = [(0.0, 0.4), (0.6, 0.4), (1.2, 0.8)].map { t, d in
+            let events = segments.map { t, d in
                 CHHapticEvent(eventType: .hapticContinuous, parameters: strong, relativeTime: t, duration: d)
             }
             let player = try engine?.makePlayer(with: CHHapticPattern(events: events, parameters: []))
             try player?.start(atTime: 0)
         } catch {
             AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
+        }
+    }
+}
+
+// MARK: - 緊急持續震動
+
+/// 緊急廣播：每 1.6 秒震一輪（長－短停－長），直到按「我知道了」。
+/// 前景用 Core Haptics（強度最大）；鎖定螢幕或在背景時 Core Haptics 不會動作，
+/// 改用系統震動（實驗做法：靠接收中持續錄音讓 App 保持執行，iOS 沒有正式保證一定會震）。
+@MainActor
+final class EmergencyAlarm {
+    static let period: TimeInterval = 1.6
+
+    private var timer: Timer?
+    private var allowBackground = true
+    private(set) var isActive = false
+
+    func start(background: Bool) {
+        allowBackground = background
+        guard !isActive else { return }
+        isActive = true
+        alarmLog.info("emergency vibration start (background: \(background, privacy: .public))")
+        tick()
+        timer = Timer.scheduledTimer(withTimeInterval: Self.period, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.tick() }
+        }
+    }
+
+    func stop() {
+        if isActive { alarmLog.info("emergency vibration stop") }
+        timer?.invalidate()
+        timer = nil
+        isActive = false
+    }
+
+    private func tick() {
+        alarmLog.debug("tick")
+        if UIApplication.shared.applicationState == .active {
+            Haptics.emergencyBurst()
+        } else if allowBackground {
+            // 系統震動一次約 0.4 秒；連續兩次 → 長震
+            AudioServicesPlayAlertSoundWithCompletion(kSystemSoundID_Vibrate) {
+                AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
+            }
         }
     }
 }

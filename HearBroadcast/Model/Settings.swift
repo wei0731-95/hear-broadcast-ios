@@ -39,6 +39,14 @@ final class AppSettings {
     var haptics: Bool {
         didSet { d.set(haptics, forKey: "notify.haptics") }
     }
+    /// 緊急廣播時持續震動，直到按「我知道了」
+    var emergencyVibration: Bool {
+        didSet { d.set(emergencyVibration, forKey: "notify.emergencyVibration") }
+    }
+    /// 鎖定螢幕或在背景時也持續震動（實驗）
+    var emergencyVibrationBackground: Bool {
+        didSet { d.set(emergencyVibrationBackground, forKey: "notify.emergencyVibrationBackground") }
+    }
     /// 接收時保持螢幕常亮（聽障者盯著字幕看時不會自動鎖定）
     var keepScreenOn: Bool {
         didSet { d.set(keepScreenOn, forKey: "rx.keepScreenOn") }
@@ -48,6 +56,7 @@ final class AppSettings {
         d.register(defaults: [
             "rx.fontSize": 2, "rx.band": -1, "rx.manualPlatform": 1,
             "notify.enabled": true, "notify.liveActivity": true, "notify.haptics": true, "rx.keepScreenOn": true,
+            "notify.emergencyVibration": true, "notify.emergencyVibrationBackground": true,
         ])
         lang = Lang(rawValue: d.string(forKey: "rx.lang") ?? "") ?? Lang.preferred()
         fontSize = min(3, max(1, d.integer(forKey: "rx.fontSize")))
@@ -58,6 +67,8 @@ final class AppSettings {
         liveActivity = d.bool(forKey: "notify.liveActivity")
         haptics = d.bool(forKey: "notify.haptics")
         keepScreenOn = d.bool(forKey: "rx.keepScreenOn")
+        emergencyVibration = d.bool(forKey: "notify.emergencyVibration")
+        emergencyVibrationBackground = d.bool(forKey: "notify.emergencyVibrationBackground")
     }
 
     /// 手動頻段設定（nil = 自動偵測）

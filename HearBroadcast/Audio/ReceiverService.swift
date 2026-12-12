@@ -35,7 +35,9 @@ final class ReceiverService {
     /// 每收到新的一則就 +1（看板閃爍動畫）
     private(set) var flashToken = 0
     /// 尚未按「我知道了」的緊急廣播
-    var emergency: Announcement?
+    var emergency: Announcement? {
+        didSet { if emergency == nil { alarm.stop() } }
+    }
     private(set) var session: [Announcement] = []
     private(set) var stationId: Int?
     private(set) var currentPlatform: Int?
@@ -55,6 +57,7 @@ final class ReceiverService {
     private let dsp = DSPEngine()
     private let inbox = Inbox()
     private let liveActivity = LiveActivityManager()
+    private let alarm = EmergencyAlarm()
     private var tick: Timer?
 
     init(settings: AppSettings, templates: TemplateStore) {
@@ -169,6 +172,7 @@ final class ReceiverService {
     }
 
     func stop() {
+        alarm.stop()
         demoTask?.cancel()
         demoTask = nil
         isDemo = false
@@ -246,7 +250,9 @@ final class ReceiverService {
         let label = isEmergency ? String(localized: "緊急廣播") : platformLabel(msg.platform)
         if isEmergency { emergency = a }
         let foreground = UIApplication.shared.applicationState == .active
-        if settings.haptics && foreground {
+        if isEmergency && settings.emergencyVibration {
+            alarm.start(background: settings.emergencyVibrationBackground)
+        } else if settings.haptics && foreground {
             if isEmergency { Haptics.emergency() } else { Haptics.normal() }
         }
         if !foreground && settings.notifications {

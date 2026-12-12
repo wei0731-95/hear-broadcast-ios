@@ -501,6 +501,16 @@
         }
       }
     },
+    "持續震動直到按「我知道了」": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep vibrating until “I understand”"
+          }
+        }
+      }
+    },
     "按下後允許使用麥克風，手機收到車站廣播的高頻訊號就會顯示字幕。不用網路，鎖定螢幕也能繼續接收。": {
       "localizations": {
         "en": {
@@ -607,6 +617,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ignored a signal from another station (#%lld)."
+          }
+        }
+      }
+    },
+    "收到緊急廣播時，每 1.6 秒強烈震動一次，直到按下「我知道了」或停止接收。鎖定螢幕時的震動是實驗功能，iOS 不保證每支手機都有效，無效時仍會收到通知。關閉持續震動時，只會震動一次。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When an emergency announcement arrives, the phone vibrates strongly every 1.6 s until you tap “I understand” or stop listening. Vibrating while locked is experimental: iOS doesn’t guarantee it works on every phone, and you still get a notification if it doesn’t. With continuous vibration off, the phone vibrates once."
           }
         }
       }
@@ -1377,6 +1397,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Listening continues when the screen is locked or you switch apps. You get a notification for each announcement, and the Dynamic Island and Lock Screen show the latest caption. The orange microphone indicator stays on while listening."
+          }
+        }
+      }
+    },
+    "鎖定螢幕時也持續震動（實驗）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also vibrate when locked (experimental)"
           }
         }
       }

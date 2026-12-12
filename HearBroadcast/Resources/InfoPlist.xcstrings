@@ -4,15 +4,47 @@
     "CFBundleDisplayName" : {
       "extractionState" : "manual",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Hear Broadcast" } },
-        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "聽見廣播" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hear Broadcast"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "聽見廣播"
+          }
+        }
+      }
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "HearBroadcast"
+          }
+        }
       }
     },
     "NSMicrophoneUsageDescription" : {
       "extractionState" : "manual",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Hear Broadcast uses the microphone to pick up the high-frequency sound from station speakers and turn it into captions. All decoding happens on your phone; no audio is recorded or uploaded." } },
-        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "聽見廣播用麥克風接收車站喇叭送出的高頻聲波並轉成字幕。所有解碼都在手機上進行，不會錄音或上傳任何聲音。" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hear Broadcast uses the microphone to pick up the high-frequency sound from station speakers and turn it into captions. All decoding happens on your phone; no audio is recorded or uploaded."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "聽見廣播用麥克風接收車站喇叭送出的高頻聲波並轉成字幕。所有解碼都在手機上進行，不會錄音或上傳任何聲音。"
+          }
+        }
       }
     }
   },

@@ -47,6 +47,16 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Toggle("持續震動直到按「我知道了」", isOn: $settings.emergencyVibration)
+                    Toggle("鎖定螢幕時也持續震動（實驗）", isOn: $settings.emergencyVibrationBackground)
+                        .disabled(!settings.emergencyVibration)
+                } header: {
+                    Text("緊急廣播")
+                } footer: {
+                    Text("收到緊急廣播時，每 1.6 秒強烈震動一次，直到按下「我知道了」或停止接收。鎖定螢幕時的震動是實驗功能，iOS 不保證每支手機都有效，無效時仍會收到通知。關閉持續震動時，只會震動一次。")
+                }
+
+                Section {
                     LabeledContent("模板庫版本", value: "v\(templates.pack.packVersion)")
                     LabeledContent("模板數", value: "\(templates.pack.templates.count)")
                     LabeledContent("來源", value: templates.source == .bundled ? String(localized: "App 內建") : String(localized: "線上更新"))

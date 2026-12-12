@@ -63,6 +63,8 @@ final class MicCapture {
         do {
             try s.setCategory(.playAndRecord, mode: .measurement, options: [.mixWithOthers, .allowBluetoothA2DP, .defaultToSpeaker])
             try? s.setPreferredSampleRate(48000)
+            // iOS 預設在錄音時把震動與系統音效靜音；緊急廣播需要震動，所以要打開
+            try? s.setAllowHapticsAndSystemSoundsDuringRecording(true)
             try s.setActive(true)
             if let mic = s.availableInputs?.first(where: { $0.portType == .builtInMic }) {
                 try? s.setPreferredInput(mic)
