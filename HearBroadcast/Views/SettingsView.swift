@@ -15,7 +15,7 @@ struct SettingsView: View {
             Form {
                 Section {
                     Picker("字幕語言", selection: $settings.lang) {
-                        ForEach(Lang.allCases) { l in Text(verbatim: l.label).tag(l) }
+                        ForEach(Lang.captionLanguages) { l in Text(verbatim: l.label).tag(l) }
                     }
                     Picker("字級", selection: $settings.fontSize) {
                         Text("小").tag(1)
@@ -110,7 +110,7 @@ struct AboutView: View {
     var body: some View {
         List {
             Section {
-                Text("車站現有的廣播喇叭在播放廣播時，同時送出人耳聽不到的高頻聲波（19.5～20.35 kHz）。手機收到後解碼，即時顯示中文、English、日本語、한국어、台語、客語字幕，讓聽障者與外國旅客也能「看見」廣播。")
+                Text("車站現有的廣播喇叭在播放廣播時，同時送出人耳聽不到的高頻聲波（19.5～20.35 kHz）。手機收到後解碼，即時顯示中文、English、日本語、한국어字幕，讓聽障者與外國旅客也能「看見」廣播。")
             }
             Section("特色") {
                 feature("location", "聲音天生帶有位置資訊", "只有聽得到這支喇叭的人才收得到，手機依訊號品質自動判斷您在哪個月台。")

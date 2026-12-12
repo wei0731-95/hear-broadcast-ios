@@ -752,6 +752,7 @@
       }
     },
     "月台・最新廣播": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -782,6 +783,7 @@
       }
     },
     "本次接收": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -902,6 +904,7 @@
       }
     },
     "正在接收月台廣播": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1371,12 +1374,12 @@
         }
       }
     },
-    "車站現有的廣播喇叭在播放廣播時，同時送出人耳聽不到的高頻聲波（19.5～20.35 kHz）。手機收到後解碼，即時顯示中文、English、日本語、한국어、台語、客語字幕，讓聽障者與外國旅客也能「看見」廣播。": {
+    "車站現有的廣播喇叭在播放廣播時，同時送出人耳聽不到的高頻聲波（19.5～20.35 kHz）。手機收到後解碼，即時顯示中文、English、日本語、한국어字幕，讓聽障者與外國旅客也能「看見」廣播。": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "While a station’s existing speakers play an announcement, they also send high-frequency sound that people can’t hear (19.5–20.35 kHz). Your phone decodes it and shows captions in Chinese, English, Japanese, Korean, Taiwanese and Hakka, so Deaf and hard-of-hearing travellers and visitors can “see” announcements."
+            "value": "While a station’s existing speakers play an announcement, they also send high-frequency sound that people can’t hear (19.5–20.35 kHz). Your phone decodes it and shows captions in Chinese, English, Japanese and Korean, so Deaf and hard-of-hearing travellers and visitors can “see” announcements."
           }
         }
       }

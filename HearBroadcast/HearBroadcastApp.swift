@@ -1,5 +1,5 @@
 // 聽見廣播 iOS App：乘客端。車站喇叭送出人耳聽不到的高頻聲波（19.5～20.35 kHz），
-// 手機收到後即時顯示中文、English、日本語、한국어、台語、客語字幕。
+// 手機收到後即時顯示中文、English、日本語、한국어字幕。
 
 import SwiftData
 import SwiftUI

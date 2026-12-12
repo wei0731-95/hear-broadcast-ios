@@ -32,11 +32,14 @@ public enum Lang: String, CaseIterable, Codable, Identifiable, Sendable {
         }
     }
 
+    /// App 提供選擇的字幕語言（模板庫仍保有台語、客語資料，只是不開放選擇）
+    public static let captionLanguages: [Lang] = [.zh, .en, .ja, .ko]
+
     /// 依系統偏好語言選出預設字幕語言
     public static func preferred(_ languages: [String] = Locale.preferredLanguages) -> Lang {
         for l in languages {
             let code = l.lowercased().split(separator: "-").first.map(String.init) ?? ""
-            if let v = Lang(rawValue: code) { return v }
+            if let v = Lang(rawValue: code), captionLanguages.contains(v) { return v }
         }
         return .zh
     }

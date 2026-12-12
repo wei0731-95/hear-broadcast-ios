@@ -46,6 +46,8 @@ final class TemplateTests: XCTestCase {
         XCTAssertEqual(Lang.preferred(["ja-JP", "en"]), .ja)
         XCTAssertEqual(Lang.preferred(["fr-FR", "en-US"]), .en)
         XCTAssertEqual(Lang.preferred(["fr"]), .zh)
+        // 台語、客語不開放選擇
+        XCTAssertEqual(Lang.preferred(["nan-TW", "en"]), .en)
     }
 }
 

@@ -58,7 +58,9 @@ final class AppSettings {
             "notify.enabled": true, "notify.liveActivity": true, "notify.haptics": true, "rx.keepScreenOn": true,
             "notify.emergencyVibration": true, "notify.emergencyVibrationBackground": true,
         ])
-        lang = Lang(rawValue: d.string(forKey: "rx.lang") ?? "") ?? Lang.preferred()
+        // 之前選了台語或客語的話改回中文
+        let saved = Lang(rawValue: d.string(forKey: "rx.lang") ?? "")
+        lang = saved.map { Lang.captionLanguages.contains($0) ? $0 : .zh } ?? Lang.preferred()
         fontSize = min(3, max(1, d.integer(forKey: "rx.fontSize")))
         band = d.integer(forKey: "rx.band")
         platformMode = PlatformMode(rawValue: d.string(forKey: "rx.platformMode") ?? "") ?? .auto

@@ -475,7 +475,7 @@ struct LanguageMenu: View {
         @Bindable var settings = settings
         Menu {
             Picker("字幕語言", selection: $settings.lang) {
-                ForEach(Lang.allCases) { l in Text(verbatim: l.label).tag(l) }
+                ForEach(Lang.captionLanguages) { l in Text(verbatim: l.label).tag(l) }
             }
         } label: {
             Label("字幕語言", systemImage: "globe")
