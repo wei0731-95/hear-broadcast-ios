@@ -1,0 +1,1526 @@
+{
+  "sourceLanguage": "zh-Hant",
+  "strings": {
+    "16～22 kHz 即時頻譜": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "16–22 kHz live spectrum"
+          }
+        }
+      }
+    },
+    "18 頻道能量": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "18-channel energy"
+          }
+        }
+      }
+    },
+    "App 內建": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Built-in"
+          }
+        }
+      }
+    },
+    "dB": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dB"
+          }
+        }
+      }
+    },
+    "kHz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kHz"
+          }
+        }
+      }
+    },
+    "—": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "—"
+          }
+        }
+      }
+    },
+    "・%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · %@"
+          }
+        }
+      }
+    },
+    "・其他月台（未顯示）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · Other platform (hidden)"
+          }
+        }
+      }
+    },
+    "・翻譯待校對": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · Translation under review"
+          }
+        }
+      }
+    },
+    "上次檢查": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last checked"
+          }
+        }
+      }
+    },
+    "中": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medium"
+          }
+        }
+      }
+    },
+    "乘客接收正在使用麥克風": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passenger mode is using the microphone"
+          }
+        }
+      }
+    },
+    "介面語言跟隨 iPhone 的語言設定，可在「設定 › 聽見廣播 › 語言」更改。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app language follows your iPhone. Change it in Settings › 聽見廣播 › Language."
+          }
+        }
+      }
+    },
+    "來源": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source"
+          }
+        }
+      }
+    },
+    "停止": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "停止乘客接收並開始診斷": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop passenger mode and start diagnostics"
+          }
+        }
+      }
+    },
+    "先用掃頻確認這組喇叭和手機能用哪些高頻頻段。發送端請在筆電開啟網頁版的「硬體診斷」。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use a sweep to check which high-frequency bands this speaker and phone can use. On the laptop, open “Hardware diagnostics” in the web app to send."
+          }
+        }
+      }
+    },
+    "全站": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All platforms"
+          }
+        }
+      }
+    },
+    "全部清除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear all"
+          }
+        }
+      }
+    },
+    "動態島與鎖定畫面字幕": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captions on Dynamic Island & Lock Screen"
+          }
+        }
+      }
+    },
+    "取樣率": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sample rate"
+          }
+        }
+      }
+    },
+    "只有聽得到這支喇叭的人才收得到，手機依訊號品質自動判斷您在哪個月台。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only people who can hear a speaker receive it, so your phone works out which platform you are on from signal quality."
+          }
+        }
+      }
+    },
+    "只顯示看板上的廣播": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only announcements shown on the board"
+          }
+        }
+      }
+    },
+    "同步分數": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync score"
+          }
+        }
+      }
+    },
+    "在「接收」頁按「開始接收」，收到的車站廣播會自動保存在這裡。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap “Start listening” on the Listen tab. Received announcements are saved here automatically."
+          }
+        }
+      }
+    },
+    "在背景時推播通知": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notify when in background"
+          }
+        }
+      }
+    },
+    "大": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Large"
+          }
+        }
+      }
+    },
+    "字幕": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captions"
+          }
+        }
+      }
+    },
+    "字幕看板": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caption board"
+          }
+        }
+      }
+    },
+    "字幕語言": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caption language"
+          }
+        }
+      }
+    },
+    "字級": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text size"
+          }
+        }
+      }
+    },
+    "完全離線": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fully offline"
+          }
+        }
+      }
+    },
+    "完成": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "專案原始碼（GitHub）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source code (GitHub)"
+          }
+        }
+      }
+    },
+    "小": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small"
+          }
+        }
+      }
+    },
+    "尚未收到": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not yet received"
+          }
+        }
+      }
+    },
+    "工程數據": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engineering data"
+          }
+        }
+      }
+    },
+    "已是最新版本。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already up to date."
+          }
+        }
+      }
+    },
+    "已更新到 v%lld。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updated to v%lld."
+          }
+        }
+      }
+    },
+    "已鎖定 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locked %@"
+          }
+        }
+      }
+    },
+    "廣播只傳送「模板編號＋參數」，字幕在手機上產生，所以沒有網路也能使用。模板庫有新版時，連上網路就會自動更新。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Broadcasts carry only a template number and parameters; captions are generated on your phone, so it works without internet. New template packs download automatically when you are online."
+          }
+        }
+      }
+    },
+    "建議頻段：%@ kHz。整個頻段都高於噪音 %lld dB 以上（最低 %@ dB）。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommended band: %1$@ kHz. The whole band is at least %2$lld dB above the noise (lowest %3$@ dB)."
+          }
+        }
+      }
+    },
+    "成功／失敗": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decoded / failed"
+          }
+        }
+      }
+    },
+    "我知道了": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I understand"
+          }
+        }
+      }
+    },
+    "所有解碼都在手機上進行。App 不錄音、不保存任何聲音，也不會把聲音上傳到任何地方；只保存解出的廣播內容。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All decoding happens on your phone. The app never records, stores or uploads audio; it only keeps the decoded announcements."
+          }
+        }
+      }
+    },
+    "手動：第 %lld 月台": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manual: Platform %lld"
+          }
+        }
+      }
+    },
+    "手機自己產生三則高頻廣播訊號（與站務端相同的調變），直接送進解碼器，不經過喇叭與麥克風。用來確認解碼、字幕、紀錄、緊急畫面與動態島都正常，也方便沒有器材時展示。開始後請切到「接收」頁。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The phone generates three high-frequency announcements itself (same modulation as the station side) and feeds them straight into the decoder, without the speaker or microphone. Use it to check that decoding, captions, history, the emergency screen and the Dynamic Island work, or to demo without equipment. After starting, switch to the Listen tab."
+          }
+        }
+      }
+    },
+    "打開設定": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
+    "找不到麥克風。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No microphone found."
+          }
+        }
+      }
+    },
+    "找出「這組喇叭＋手機」可用的最高頻段。步驟：按「開始量測」→ 先量 1.5 秒背景噪音 → 看到「請播放掃頻」後，在筆電按「播放 17 → 21 kHz 掃頻」。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find the highest band this speaker + phone can use. Tap “Start measuring” → 1.5 s of background noise is measured → when asked, press “Play 17 → 21 kHz sweep” on the laptop."
+          }
+        }
+      }
+    },
+    "按下後允許使用麥克風，手機收到車站廣播的高頻訊號就會顯示字幕。不用網路，鎖定螢幕也能繼續接收。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow the microphone and captions appear when your phone picks up the station’s high-frequency signal. No internet needed, and it keeps listening when the screen is locked."
+          }
+        }
+      }
+    },
+    "掃描中": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanning"
+          }
+        }
+      }
+    },
+    "接收": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen"
+          }
+        }
+      }
+    },
+    "接收中": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listening"
+          }
+        }
+      }
+    },
+    "接收中無法更改頻段，請先停止接收。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop listening to change the band."
+          }
+        }
+      }
+    },
+    "接收時保持螢幕常亮": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep screen on while listening"
+          }
+        }
+      }
+    },
+    "接收端（手機）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Receiver (phone)"
+          }
+        }
+      }
+    },
+    "接收頻段": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Band"
+          }
+        }
+      }
+    },
+    "提醒": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alerts"
+          }
+        }
+      }
+    },
+    "換車站時可以清除，讓手機重新鎖定車站與月台。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear this when you change stations so the phone re-detects the station and platform."
+          }
+        }
+      }
+    },
+    "收到其他車站（#%lld）的訊號，已忽略。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignored a signal from another station (#%lld)."
+          }
+        }
+      }
+    },
+    "收音被系統中斷（例如來電），結束後會自動恢復。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listening was interrupted by the system (e.g. a call) and will resume automatically."
+          }
+        }
+      }
+    },
+    "曲線": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Curve"
+          }
+        }
+      }
+    },
+    "最低高於噪音 %@ dB": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lowest %@ dB above noise"
+          }
+        }
+      }
+    },
+    "最新廣播": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latest"
+          }
+        }
+      }
+    },
+    "月台": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platform"
+          }
+        }
+      }
+    },
+    "月台・最新廣播": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platform · Latest"
+          }
+        }
+      }
+    },
+    "月台判斷方式": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platform detection"
+          }
+        }
+      }
+    },
+    "未知的模板 #%lld（模板庫可能需要更新）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown template #%lld (template pack may need an update)"
+          }
+        }
+      }
+    },
+    "本次接收": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This session"
+          }
+        }
+      }
+    },
+    "本系統是官方廣播的輔助，緊急狀況仍以現場廣播與站務人員指示為準。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This system supplements official announcements. In an emergency, follow on-site announcements and station staff."
+          }
+        }
+      }
+    },
+    "標準": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "standard"
+          }
+        }
+      }
+    },
+    "模板庫": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Template pack"
+          }
+        }
+      }
+    },
+    "模板庫存在手機裡，地下車站斷網時照樣能用。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The template pack lives on your phone, so it works underground without a connection."
+          }
+        }
+      }
+    },
+    "模板庫版本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Template pack version"
+          }
+        }
+      }
+    },
+    "模板庫需要更新：請連上網路，到「設定」檢查更新。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Template pack outdated: go online and check for updates in Settings."
+          }
+        }
+      }
+    },
+    "模板數": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Templates"
+          }
+        }
+      }
+    },
+    "橘色為同步音 A、B；藍色為 16 個資料頻道。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orange: sync tones A and B. Blue: the 16 data channels."
+          }
+        }
+      }
+    },
+    "檢查失敗：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check failed: %@"
+          }
+        }
+      }
+    },
+    "檢查更新": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check for updates"
+          }
+        }
+      }
+    },
+    "正在下載新版模板庫…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloading the new template pack…"
+          }
+        }
+      }
+    },
+    "正在接收月台廣播": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listening for station announcements"
+          }
+        }
+      }
+    },
+    "正在開啟麥克風…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening microphone…"
+          }
+        }
+      }
+    },
+    "沒有任何頻段全部高於噪音 %lld dB：請調高音量、換用高音較好的喇叭，或讓手機靠近一點。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No band is entirely %lld dB above the noise. Turn up the volume, use a speaker with better treble, or move the phone closer."
+          }
+        }
+      }
+    },
+    "注意": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note"
+          }
+        }
+      }
+    },
+    "清除後無法復原。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This cannot be undone."
+          }
+        }
+      }
+    },
+    "清除本次接收紀錄": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear this session"
+          }
+        }
+      }
+    },
+    "無法開啟麥克風：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not open the microphone: %@"
+          }
+        }
+      }
+    },
+    "無錯誤": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No errors"
+          }
+        }
+      }
+    },
+    "版本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        }
+      }
+    },
+    "特色": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Features"
+          }
+        }
+      }
+    },
+    "目前判斷您在第 %lld 月台": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You seem to be at Platform %lld"
+          }
+        }
+      }
+    },
+    "相對 dB": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relative dB"
+          }
+        }
+      }
+    },
+    "硬體診斷": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hardware diagnostics"
+          }
+        }
+      }
+    },
+    "硬體診斷正在使用麥克風；開始接收會先停止診斷。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnostics is using the microphone; starting will stop it."
+          }
+        }
+      }
+    },
+    "示範模式": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo mode"
+          }
+        }
+      }
+    },
+    "示範模式（不需喇叭）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo mode (no speaker needed)"
+          }
+        }
+      }
+    },
+    "穩定": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "robust"
+          }
+        }
+      }
+    },
+    "第 %lld 月台": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platform %lld"
+          }
+        }
+      }
+    },
+    "等待廣播中": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for announcements"
+          }
+        }
+      }
+    },
+    "等待廣播中…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for announcements…"
+          }
+        }
+      }
+    },
+    "篩選": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter"
+          }
+        }
+      }
+    },
+    "紀錄": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History"
+          }
+        }
+      }
+    },
+    "緊急": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emergency"
+          }
+        }
+      }
+    },
+    "緊急廣播": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EMERGENCY"
+          }
+        }
+      }
+    },
+    "緊急廣播會全螢幕紅色閃爍、震動，並由 VoiceOver 立即朗讀。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emergency announcements flash the whole screen red, vibrate, and are read out by VoiceOver immediately."
+          }
+        }
+      }
+    },
+    "緊急疏散模式": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emergency evacuation mode"
+          }
+        }
+      }
+    },
+    "線上更新": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloaded"
+          }
+        }
+      }
+    },
+    "翻譯待校對": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translation under review"
+          }
+        }
+      }
+    },
+    "聲音天生帶有位置資訊": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound carries location"
+          }
+        }
+      }
+    },
+    "聽見廣播": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hear Broadcast"
+          }
+        }
+      }
+    },
+    "聽見廣播・接收中": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hear Broadcast · Listening"
+          }
+        }
+      }
+    },
+    "背景接收": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background listening"
+          }
+        }
+      }
+    },
+    "自動": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto"
+          }
+        }
+      }
+    },
+    "自動修正 %lld 個錯誤": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld error(s) corrected"
+          }
+        }
+      }
+    },
+    "自動偵測": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto detect"
+          }
+        }
+      }
+    },
+    "自動偵測會同時掃描 4 個頻段 × 2 種速度，收到第一則後鎖定。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto detect scans 4 bands × 2 speeds at once and locks on after the first announcement."
+          }
+        }
+      }
+    },
+    "自動判斷（尚無資料）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto (no data yet)"
+          }
+        }
+      }
+    },
+    "自動補償走動造成的都卜勒頻率偏移。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compensates for the Doppler shift caused by walking."
+          }
+        }
+      }
+    },
+    "要清除全部 %lld 則紀錄嗎？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear all %lld announcements?"
+          }
+        }
+      }
+    },
+    "觸覺回饋（震動）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haptics (vibration)"
+          }
+        }
+      }
+    },
+    "設定": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "診斷": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnostics"
+          }
+        }
+      }
+    },
+    "請先在上方按「開始接收」。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap “Start listening” above first."
+          }
+        }
+      }
+    },
+    "請現在在筆電播放掃頻（約 12 秒後自動結束）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play the sweep on the laptop now (ends automatically in about 12 s)"
+          }
+        }
+      }
+    },
+    "起": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        }
+      }
+    },
+    "車站": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Station"
+          }
+        }
+      }
+    },
+    "車站現有的廣播喇叭在播放廣播時，同時送出人耳聽不到的高頻聲波（19.5～20.35 kHz）。手機收到後解碼，即時顯示中文、English、日本語、한국어、台語、客語字幕，讓聽障者與外國旅客也能「看見」廣播。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While a station’s existing speakers play an announcement, they also send high-frequency sound that people can’t hear (19.5–20.35 kHz). Your phone decodes it and shows captions in Chinese, English, Japanese, Korean, Taiwanese and Hakka, so Deaf and hard-of-hearing travellers and visitors can “see” announcements."
+          }
+        }
+      }
+    },
+    "迄": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End"
+          }
+        }
+      }
+    },
+    "通知權限已關閉，前往「設定」開啟": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are off. Turn them on in Settings"
+          }
+        }
+      }
+    },
+    "進階設定": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Advanced"
+          }
+        }
+      }
+    },
+    "運作原理": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How it works"
+          }
+        }
+      }
+    },
+    "還沒有收到廣播": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No announcements yet"
+          }
+        }
+      }
+    },
+    "邊走邊收": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Works while walking"
+          }
+        }
+      }
+    },
+    "重送合併": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "combined retransmission"
+          }
+        }
+      }
+    },
+    "量測背景噪音中，請保持安靜…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measuring background noise. Please stay quiet…"
+          }
+        }
+      }
+    },
+    "鎖定螢幕也能繼續接收，動態島與鎖定畫面顯示最新字幕。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keeps listening with the screen locked; the Dynamic Island and Lock Screen show the latest caption."
+          }
+        }
+      }
+    },
+    "鎖定螢幕或切到其他 App 時仍會繼續接收；收到廣播會推播通知，動態島與鎖定畫面會顯示最新字幕。接收中狀態列會顯示橘色的麥克風指示燈。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listening continues when the screen is locked or you switch apps. You get a notification for each announcement, and the Dynamic Island and Lock Screen show the latest caption. The orange microphone indicator stays on while listening."
+          }
+        }
+      }
+    },
+    "開始接收": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start listening"
+          }
+        }
+      }
+    },
+    "開始示範": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start demo"
+          }
+        }
+      }
+    },
+    "開始量測": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start measuring"
+          }
+        }
+      }
+    },
+    "關於": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        }
+      }
+    },
+    "隱私": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        }
+      }
+    },
+    "頻偏": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frequency offset"
+          }
+        }
+      }
+    },
+    "頻段": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Band"
+          }
+        }
+      }
+    },
+    "頻段建議": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Band recommendation"
+          }
+        }
+      }
+    },
+    "頻率響應圖：藍線為掃頻時的接收強度，虛線為背景噪音": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frequency response: blue is the level during the sweep, dashed is background noise"
+          }
+        }
+      }
+    },
+    "頻道": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Channel"
+          }
+        }
+      }
+    },
+    "顯示的頻段": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Band to display"
+          }
+        }
+      }
+    },
+    "麥克風權限被拒絕，請到「設定」允許「聽見廣播」使用麥克風。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microphone access was denied. Allow 聽見廣播 to use the microphone in Settings."
+          }
+        }
+      }
+    },
+    "黃色區域為目前頻段。取樣率 %lld Hz。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yellow marks the current band. Sample rate %lld Hz."
+          }
+        }
+      }
+    },
+    "（低頻段）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " (low band)"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

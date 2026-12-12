@@ -209,6 +209,12 @@ public struct Translation: Hashable, Sendable {
     public let needsReview: Bool
     /// 是否為原文
     public let original: Bool
+
+    public init(text: String, needsReview: Bool, original: Bool) {
+        self.text = text
+        self.needsReview = needsReview
+        self.original = original
+    }
 }
 
 /// 模板庫查表翻譯；自由文字直接顯示原文

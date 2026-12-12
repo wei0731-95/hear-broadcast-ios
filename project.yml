@@ -1,0 +1,81 @@
+# XcodeGen 專案設定。修改後執行 `xcodegen` 重新產生 HearBroadcast.xcodeproj。
+name: HearBroadcast
+options:
+  bundleIdPrefix: com.hearbroadcast
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: zh-Hant
+  createIntermediateGroups: true
+packages:
+  HearKit:
+    path: HearKit
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+targets:
+  HearBroadcast:
+    type: application
+    platform: iOS
+    sources:
+      - path: HearBroadcast
+      - path: Shared
+    dependencies:
+      - package: HearKit
+      - target: HearBroadcastWidget
+    info:
+      path: HearBroadcast/Info.plist
+      properties:
+        CFBundleDisplayName: 聽見廣播
+        CFBundleDevelopmentRegion: zh-Hant
+        CFBundleLocalizations: [zh-Hant, en]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [audio]
+        NSSupportsLiveActivities: true
+        NSMicrophoneUsageDescription: 聽見廣播用麥克風接收車站喇叭送出的高頻聲波並轉成字幕。所有解碼都在手機上進行，不會錄音或上傳任何聲音。
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hearbroadcast.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1"
+  HearBroadcastWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: HearBroadcastWidget
+      - path: Shared
+      - path: HearBroadcast/Resources/Localizable.xcstrings
+    info:
+      path: HearBroadcastWidget/Info.plist
+      properties:
+        CFBundleDisplayName: 聽見廣播
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hearbroadcast.app.widget
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+schemes:
+  HearBroadcast:
+    build:
+      targets:
+        HearBroadcast: all
+    run:
+      # DSP 迴圈在 Debug（-Onone）下很慢；實機展示用 Release 跑
+      config: Release
+    archive:
+      config: Release
