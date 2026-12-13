@@ -7,6 +7,12 @@ import UserNotifications
 struct SettingsView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(TemplateStore.self) private var templates
+
+    private var utcDay: Date.FormatStyle {
+        var f = Date.FormatStyle.dateTime.year().month().day()
+        f.timeZone = TimeZone(identifier: "UTC")!
+        return f
+    }
     @State private var notifStatus: UNAuthorizationStatus = .notDetermined
 
     var body: some View {
@@ -84,6 +90,30 @@ struct SettingsView: View {
                     Text("模板庫")
                 } footer: {
                     Text("廣播只傳送「模板編號＋參數」，字幕在手機上產生，所以沒有網路也能使用。模板庫有新版時，連上網路就會自動更新。")
+                }
+
+                Section {
+                    LabeledContent("驗證資料有效到") {
+                        if let day = templates.trust.expiresDay {
+                            // 錨點以 UTC 日期計算：用 UTC 顯示最後一天（台灣時間會多到隔天早上 8 點）
+                            Text(Date(timeIntervalSince1970: Double(day) * 86_400), format: utcDay)
+                                .foregroundStyle(templates.trustExpired ? .red : .secondary)
+                        } else {
+                            Text("沒有資料").foregroundStyle(.red)
+                        }
+                    }
+                    LabeledContent("車站數", value: "\(templates.trust.stations.count)")
+                    LabeledContent("來源", value: templates.trustSource == .bundled ? String(localized: "App 內建") : String(localized: "線上更新"))
+                } header: {
+                    Text("廣播防偽")
+                } footer: {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("每則廣播都附有時間槽令牌，手機不用網路就能確認是車站發出的；無法驗證的一般廣播不會顯示。緊急廣播一律顯示，另以數位簽章確認來源。手機時間要與實際時間相差 90 秒以內。")
+                        if templates.usesDemoKeys {
+                            Text("⚠ 目前使用展示用的公開金鑰，不具真正的防偽效果。")
+                                .foregroundStyle(.orange)
+                        }
+                    }
                 }
 
                 Section("關於") {

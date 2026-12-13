@@ -12,7 +12,10 @@ struct EmergencyView: View {
     @State private var bright = true
 
     var body: some View {
-        let tr = receiver.render(announcement.msg, settings.lang)
+        // 簽章驗證完成後狀態會更新：顯示收件匣裡最新的版本
+        let current = receiver.emergency?.id == announcement.id ? receiver.emergency! : announcement
+        let tr = receiver.render(current.msg, settings.lang)
+        let auth = AuthStatus(current)
         VStack(spacing: 28) {
             Spacer()
             Image(systemName: "exclamationmark.triangle.fill")
@@ -27,6 +30,16 @@ struct EmergencyView: View {
             Text(announcement.at, format: .dateTime.hour().minute().second())
                 .font(.headline.monospacedDigit())
                 .opacity(0.85)
+            // 驗證狀態：放在內容之後，朗讀時先唸內容
+            Label(auth.text, systemImage: auth.systemImage)
+                .font(.callout.weight(auth.ok ? .regular : .bold))
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(.white.opacity(auth.ok ? 0.16 : 0.28), in: .rect(cornerRadius: 12))
+                .animation(.default, value: auth.text)
             Spacer()
             Button(action: dismiss) {
                 Text("我知道了")

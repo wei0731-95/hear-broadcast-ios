@@ -22,6 +22,12 @@ final class HistoryRecord {
     var emergency: Bool
     /// 是否顯示在看板上（月台篩選後）
     var shown: Bool
+    /// 收件匣的 id（簽章驗證完成後用來更新狀態）
+    var announcementId: String = ""
+    /// 時間槽令牌是否驗證通過（協定 v3 之前的紀錄視為通過）
+    var verified: Bool = true
+    /// 緊急廣播的數位簽章狀態（SignatureState.rawValue；一般廣播為 nil）
+    var signatureRaw: String?
 
     init(_ a: Announcement) {
         receivedAt = a.at
@@ -49,7 +55,15 @@ final class HistoryRecord {
         combined = a.meta.combined
         emergency = a.meta.emergency
         shown = a.shown
+        announcementId = a.id
+        verified = a.meta.verified
+        signatureRaw = a.signature?.rawValue
     }
+
+    var signature: SignatureState? { signatureRaw.flatMap(SignatureState.init(rawValue:)) }
+
+    /// 要不要標示「未驗證」（與網頁版相同：簽章失敗，或令牌與簽章都沒有通過）
+    var unverified: Bool { Announcement.isUnverified(verified: verified, signature: signature) }
 
     var message: BroadcastMessage {
         BroadcastMessage(

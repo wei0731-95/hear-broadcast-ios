@@ -1,4 +1,4 @@
-// 接收端控制中心：麥克風 → DSP 解調 → 協定 v2 → 去重／月台篩選 → 字幕看板、歷史紀錄、通知、Live Activity。
+// 接收端控制中心：麥克風 → DSP 解調 → 協定 v3（防偽驗證）→ 去重／月台篩選／換站 → 字幕看板、歷史紀錄、通知、Live Activity。
 // 乘客模式與硬體診斷共用同一支麥克風，一次只能跑一種。
 
 import Foundation
@@ -16,6 +16,14 @@ final class ReceiverService {
     enum Purpose: Equatable {
         case passenger
         case diagnostics(ModemConfig)
+    }
+
+    /// 車站相關的提示
+    enum StationNotice: Equatable {
+        /// 收到其他車站的訊號（已忽略，可手動改收）
+        case other(Int)
+        /// 已自動或手動改收這個車站
+        case switched(Int)
     }
 
     // MARK: 狀態（給畫面用）
@@ -41,7 +49,9 @@ final class ReceiverService {
     private(set) var session: [Announcement] = []
     private(set) var stationId: Int?
     private(set) var currentPlatform: Int?
-    private(set) var otherStation: Int?
+    private(set) var stationNotice: StationNotice?
+    /// 因為無法驗證來源而隱藏的一般廣播數
+    private(set) var hiddenUnverified = 0
     /// 收到比手機上更新的模板庫版本
     private(set) var packOutdated = false
 
@@ -55,7 +65,8 @@ final class ReceiverService {
     private var modelContext: ModelContext?
     private let mic = MicCapture()
     private let dsp = DSPEngine()
-    private let inbox = Inbox()
+    private let passenger: PassengerReceiver
+    private var inbox: Inbox { passenger.inbox }
     private let liveActivity = LiveActivityManager()
     private let alarm = EmergencyAlarm()
     private var tick: Timer?
@@ -63,6 +74,7 @@ final class ReceiverService {
     init(settings: AppSettings, templates: TemplateStore) {
         self.settings = settings
         self.templates = templates
+        passenger = PassengerReceiver(trust: templates.trust)
         dsp.onEvent = { [weak self] e in self?.handle(e) }
         dsp.onLevel = { [weak self] l in self?.level = l }
         dsp.onLock = { [weak self] c in self?.locked = c }
@@ -108,11 +120,13 @@ final class ReceiverService {
         interrupted = false
         UIApplication.shared.isIdleTimerDisabled = p != .passenger || settings.keepScreenOn
         if p == .passenger {
+            // 線上更新過信任資料時換新
+            if passenger.trust != templates.trust { passenger.setTrust(templates.trust) }
             inbox.setPlatformMode(settings.platformMode, manualPlatform: settings.manualPlatform)
             if settings.notifications { _ = await Notifier.requestAuthorization() }
             if settings.liveActivity { liveActivity.start(status: statusLine) }
             tick = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in
-                Task { @MainActor in self?.refreshPlatform() }
+                Task { @MainActor in self?.onTick() }
             }
         }
     }
@@ -123,8 +137,9 @@ final class ReceiverService {
     private(set) var isDemo = false
     private var demoTask: Task<Void, Never>?
 
-    /// 示範模式：手機自己產生高頻廣播訊號（與站務端相同的調變），直接送進解碼器。
-    /// 不經過喇叭與麥克風，用來確認解碼、字幕、紀錄、緊急畫面與動態島，也方便沒有器材時展示。
+    /// 示範模式：手機自己產生高頻廣播訊號（與站務端相同的調變與協定 v3 防偽），直接送進解碼器。
+    /// 不經過喇叭與麥克風，用來確認解碼、驗證、字幕、紀錄、緊急畫面與動態島，也方便沒有器材時展示。
+    /// 令牌與簽章使用展示用金鑰（DemoKeys），在「播出」的那一刻才計算，與站務端相同。
     func startDemo() async {
         if purpose != nil { stop() }
         errorMessage = nil
@@ -136,15 +151,27 @@ final class ReceiverService {
         let cfg = settings.manualConfig ?? DEFAULTS
         let station = templates.stations.stations.first?.stationId ?? 1
         let pv = templates.pack.packVersion
-        // 與站務端相同：每則送兩次（重送合併），中間間隔 2 秒
-        let script: [BroadcastMessage] = [
-            .init(stationId: station, platform: 1, seq: 101, body: .template(packVersion: pv, templateId: 3, p1: 6, p2: 0)),
-            .init(stationId: station, platform: 1, seq: 102, body: .template(packVersion: pv, templateId: 1, p1: 7, p2: 10)),
-            .init(stationId: station, platform: 0, seq: 103, body: .template(packVersion: pv, templateId: 10, p1: 2, p2: 0)),
+        struct Tx: Sendable {
+            let msg: BroadcastMessage
+            /// 沒有令牌（模擬偽造的廣播：乘客端應隱藏）
+            var forged = false
+            /// 緊急廣播：加送數位簽章
+            var signed = false
+        }
+        let script: [Tx] = [
+            .init(msg: .init(stationId: station, platform: 1, seq: 101, body: .template(packVersion: pv, templateId: 3, p1: 6, p2: 0))),
+            .init(msg: .init(stationId: station, platform: 1, seq: 102, body: .template(packVersion: pv, templateId: 1, p1: 7, p2: 10))),
+            .init(msg: .init(stationId: station, platform: 1, seq: 199, body: .template(packVersion: pv, templateId: 5, p1: 0, p2: 0)), forged: true),
+            .init(msg: .init(stationId: station, platform: 0, seq: 103, body: .template(packVersion: pv, templateId: 10, p1: 2, p2: 0)), signed: true),
         ]
         demoTask = Task { [dsp] in
             var gen = SystemRandomNumberGenerator()
             func noise(_ n: Int) -> [Float] { (0..<n).map { _ in Float.random(in: -0.004...0.004, using: &gen) } }
+            // 喇叭到手機的衰減＋背景噪音
+            func air(_ payload: [UInt8]) -> [Float] {
+                let sig = synthesize(payload.map(Int.init), cfg, fs: fs, amp: 0.6)
+                return zip(sig, noise(sig.count)).map { $0 * 0.05 + $1 }
+            }
             func feed(_ x: [Float]) async -> Bool {
                 var i = 0
                 while i < x.count {
@@ -157,15 +184,18 @@ final class ReceiverService {
                 return true
             }
             guard await feed(noise(Int(fs))) else { return }
-            for m in script {
-                guard let payload = try? encodeMessage(m) else { continue }
-                let sig = synthesize(payload.map(Int.init), cfg, fs: fs, amp: 0.6)
-                // 喇叭到手機的衰減＋背景噪音
-                let rx = zip(sig, noise(sig.count)).map { $0 * 0.05 + $1 }
-                for _ in 0..<2 {
-                    guard await feed(rx), await feed(noise(Int(2 * fs))) else { return }
+            for tx in script {
+                guard let frames = tx.forged
+                    ? (try? encodeMessage(tx.msg)).map({ AuthenticatedFrames(payload: $0, signatureFrames: []) })
+                    : try? authenticate(tx.msg, secrets: DemoKeys.secrets, at: .now, withSignature: tx.signed)
+                else { continue }
+                let message = air(frames.payload)
+                // 與站務端相同：每則送兩次（重送合併），簽章片段接在第一次後面
+                guard await feed(message) else { return }
+                for f in frames.signatureFrames {
+                    guard await feed(noise(Int(0.25 * fs))), await feed(air(f)) else { return }
                 }
-                guard await feed(noise(Int(3 * fs))) else { return }
+                guard await feed(noise(Int(2 * fs))), await feed(message), await feed(noise(Int(5 * fs))) else { return }
             }
             while await feed(noise(Int(fs))) {}
         }
@@ -208,16 +238,49 @@ final class ReceiverService {
 
     /// 清除本次接收（換站時）
     func clearSession() {
-        inbox.reset()
+        passenger.reset()
         session = []
         latest = nil
         stationId = nil
-        otherStation = nil
+        stationNotice = nil
+        hiddenUnverified = 0
         refreshPlatform()
     }
 
+    /// 乘客手動改收另一個車站
+    func switchStation(to id: Int) {
+        inbox.switchStation(id, now: .now)
+        stationId = inbox.stationId
+        stationNotice = .switched(id)
+        refreshPlatform()
+    }
+
+    func dismissStationNotice() { stationNotice = nil }
+
     private func refreshPlatform() {
         currentPlatform = inbox.currentPlatform(.now)
+    }
+
+    private func onTick() {
+        refreshPlatform()
+        // 等太久沒收到簽章的緊急廣播標成「沒有收到數位簽章」
+        if inbox.expireSignatures(now: .now) { sync() }
+    }
+
+    /// 收件匣的狀態（含簽章驗證結果）同步到畫面與歷史紀錄
+    private func sync() {
+        let old = Dictionary(session.map { ($0.id, $0.signature) }, uniquingKeysWith: { a, _ in a })
+        session = inbox.history
+        if let l = latest { latest = session.first { $0.id == l.id } ?? l }
+        if let em = emergency, let cur = session.first(where: { $0.id == em.id }), cur != em {
+            emergency = cur
+            // 驗證狀態改變：VoiceOver 補充朗讀（內容已在收到時唸過）
+            if cur.signature != em.signature {
+                UIAccessibility.post(notification: .announcement, argument: AuthStatus(cur).text)
+            }
+        }
+        let changed = session.filter { a in old[a.id].map { $0 != a.signature } ?? false }
+        persistSignatures(changed)
     }
 
     var statusLine: String {
@@ -229,24 +292,39 @@ final class ReceiverService {
     // MARK: 收到解碼結果
 
     private func handle(_ e: RxEvent) {
-        guard purpose == .passenger, case .message(let m) = e, let msg = try? decodeMessage(m.payload) else { return }
-        if case let .template(pv, _, _, _) = msg.body, isNewerPack(pv, templates.pack.packVersion) {
+        guard purpose == .passenger, case .message(let m) = e else { return }
+        if case .message(let msg)? = try? decodePacket(m.payload),
+           case let .template(pv, _, _, _) = msg.body, isNewerPack(pv, templates.pack.packVersion) {
             if !packOutdated { Task { await templates.checkForUpdate() } }
             packOutdated = true
         }
-        let isEmergency = translator.isEmergency(msg)
-        let meta = ReceiveMeta(quality: m.quality, fixed: m.fixed, combined: m.combined, emergency: isEmergency)
-        let (status, announcement) = inbox.receive(msg, meta: meta, now: .now)
+        let tr = translator
+        guard let outcome = try? passenger.receive(
+            payload: m.payload, quality: m.quality, fixed: m.fixed, combined: m.combined, now: .now,
+            isEmergency: { tr.isEmergency($0) })
+        else { return }
+        let r: ReceiveResult
+        switch outcome {
+        case .signature(let updated):
+            if updated { sync() }
+            return
+        case .message(let result):
+            r = result
+        }
         stationId = inbox.stationId
-        otherStation = inbox.otherStation
+        hiddenUnverified = passenger.hiddenUnverified
+        if r.status == .otherStation, let other = inbox.otherStation { stationNotice = .other(other) }
+        if r.switchedFrom != nil, let sid = stationId { stationNotice = .switched(sid) }
         refreshPlatform()
-        guard status == .new, let a = announcement else { return }
-        session = inbox.history
+        guard r.status == .new, let a = r.announcement else { return }
+        sync()
         save(a)
         guard a.shown else { return }
+        let msg = a.msg
+        let isEmergency = a.meta.emergency
         latest = a
         flashToken += 1
-        let tr = render(msg, settings.lang)
+        let text = render(msg, settings.lang).text
         let label = isEmergency ? String(localized: "緊急廣播") : platformLabel(msg.platform)
         if isEmergency { emergency = a }
         let foreground = UIApplication.shared.applicationState == .active
@@ -256,13 +334,26 @@ final class ReceiverService {
             if isEmergency { Haptics.emergency() } else { Haptics.normal() }
         }
         if !foreground && settings.notifications {
-            Notifier.post(title: label, body: tr.text, emergency: isEmergency)
+            Notifier.post(title: label, body: text, emergency: isEmergency)
         }
         liveActivity.update(.init(
-            text: tr.text, platformLabel: label, platform: msg.platform, receivedAt: a.at,
+            text: text, platformLabel: label, platform: msg.platform, receivedAt: a.at,
             emergency: isEmergency, status: statusLine))
         if isEmergency {
-            UIAccessibility.post(notification: .announcement, argument: "\(label)：\(tr.text)")
+            UIAccessibility.post(notification: .announcement, argument: "\(label)：\(text)")
+        }
+    }
+
+    /// 簽章驗證完成後更新已存的紀錄
+    private func persistSignatures(_ changed: [Announcement]) {
+        guard let ctx = modelContext, !changed.isEmpty else { return }
+        for a in changed {
+            let id = a.id
+            let fd = FetchDescriptor<HistoryRecord>(predicate: #Predicate { $0.announcementId == id })
+            for rec in (try? ctx.fetch(fd)) ?? [] { rec.signatureRaw = a.signature?.rawValue }
+        }
+        do { try ctx.save() } catch {
+            log.error("signature update failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 

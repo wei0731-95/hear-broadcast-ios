@@ -49,12 +49,33 @@ struct ReceiveView: View {
                 text: templates.isChecking ? "正在下載新版模板庫…" : "模板庫需要更新：請連上網路，到「設定」檢查更新。",
                 systemImage: "arrow.down.circle")
         }
-        if let other = receiver.otherStation {
-            Notice(text: "收到其他車站（#\(other)）的訊號，已忽略。", systemImage: "exclamationmark.triangle")
+        switch receiver.stationNotice {
+        case .other(let id):
+            Notice(text: "收到其他車站（\(stationName(id))）的訊號，已忽略。", systemImage: "exclamationmark.triangle") {
+                Button("改收這個車站") { receiver.switchStation(to: id) }
+            }
+        case .switched(let id):
+            Notice(text: "已改收「\(stationName(id))」的廣播。", systemImage: "arrow.triangle.swap") {
+                Button("知道了") { receiver.dismissStationNotice() }
+            }
+        case nil:
+            EmptyView()
+        }
+        if receiver.hiddenUnverified > 0 {
+            Notice(
+                text: "已隱藏 \(receiver.hiddenUnverified) 則無法驗證來源的廣播（可能是偽造的，或手機時間不正確）。",
+                systemImage: "exclamationmark.shield")
+        }
+        if templates.trustExpired {
+            Notice(text: "防偽資料已過期，無法驗證廣播來源：請連上網路，到「設定」檢查更新。", systemImage: "exclamationmark.shield")
         }
         if receiver.interrupted {
             Notice(text: "收音被系統中斷（例如來電），結束後會自動恢復。", systemImage: "pause.circle")
         }
+    }
+
+    private func stationName(_ id: Int) -> String {
+        templates.station(id)?.name[settings.lang] ?? "#\(id)"
     }
 
     /// 看板以外、較早收到的廣播
@@ -72,7 +93,7 @@ struct ReceiveView: View {
                 ForEach(earlier) { a in
                     AnnouncementRow(
                         msg: a.msg, at: a.at, emergency: a.meta.emergency, shown: a.shown,
-                        translation: receiver.render(a.msg, settings.lang), dimmed: true)
+                        translation: receiver.render(a.msg, settings.lang), unverified: a.unverified, dimmed: true)
                         .padding(.horizontal)
                         .padding(.vertical, 10)
                     if a.id != earlier.last?.id { Divider().padding(.leading) }
@@ -295,6 +316,7 @@ struct SubtitleBoard: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .fixedSize(horizontal: false, vertical: true)
                         .environment(\.locale, Locale(identifier: settings.lang.tag))
+                    if a.meta.emergency { AuthLine(announcement: a) }
                     Text(metaLine(a, tr))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -422,6 +444,8 @@ struct AnnouncementRow: View {
     let emergency: Bool
     let shown: Bool
     let translation: Translation
+    /// 標示「未驗證」（令牌與簽章都沒有通過，或簽章驗證失敗）
+    var unverified = false
     var showDate = false
     /// 接收頁「較早的廣播」：字小一點、顏色淡一點，讓看板更突出
     var dimmed = false
@@ -437,6 +461,14 @@ struct AnnouncementRow: View {
                         .foregroundStyle(.white)
                         .background(.red, in: .capsule)
                 }
+                if unverified {
+                    Text("未驗證")
+                        .font(.caption2.bold())
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .foregroundStyle(.orange)
+                        .overlay(Capsule().strokeBorder(.orange))
+                }
                 Text(translation.text)
                     .font(dimmed ? .subheadline : .body)
                     .foregroundStyle(shown && !dimmed ? .primary : .secondary)
@@ -444,7 +476,7 @@ struct AnnouncementRow: View {
             HStack(spacing: 4) {
                 Text(at, format: showDate ? .dateTime.month().day().hour().minute() : .dateTime.hour().minute().second())
                 Text("・\(platformLabel(msg.platform))")
-                if !shown { Text("・其他月台（未顯示）") }
+                if !shown { Text(unverified ? "・未顯示" : "・其他月台（未顯示）") }
                 if translation.needsReview { Text("・翻譯待校對") }
             }
             .font(.caption)
@@ -455,16 +487,76 @@ struct AnnouncementRow: View {
     }
 }
 
-struct Notice: View {
+struct Notice<Action: View>: View {
     let text: LocalizedStringKey
     let systemImage: String
+    @ViewBuilder var action: () -> Action
 
     var body: some View {
-        Label(text, systemImage: systemImage)
-            .font(.footnote)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(12)
-            .background(Color.orange.opacity(0.15), in: .rect(cornerRadius: 12))
+        VStack(alignment: .leading, spacing: 8) {
+            Label(text, systemImage: systemImage)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            action()
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+        }
+        .font(.footnote)
+        .padding(12)
+        .background(Color.orange.opacity(0.15), in: .rect(cornerRadius: 12))
+    }
+}
+
+extension Notice where Action == EmptyView {
+    init(text: LocalizedStringKey, systemImage: String) {
+        self.init(text: text, systemImage: systemImage) { EmptyView() }
+    }
+}
+
+// MARK: - 防偽驗證狀態
+
+/// 緊急廣播的驗證狀態說明（與網頁版相同）；ok = 是否為可放心的狀態，full = 數位簽章已驗證
+struct AuthStatus {
+    let text: String
+    let ok: Bool
+    let full: Bool
+
+    init(_ a: Announcement) {
+        switch a.signature {
+        case .verified:
+            (text, ok, full) = (String(localized: "已驗證：數位簽章正確，確定是車站發出的廣播"), true, true)
+        case .failed:
+            (text, ok, full) = (String(localized: "驗證失敗：可能是偽造的廣播。請以現場廣播與站務人員指示為準。"), false, false)
+        case .pending:
+            (text, ok, full) = a.meta.verified
+                ? (String(localized: "來源已初步確認，數位簽章驗證中…"), true, false)
+                : (String(localized: "尚未驗證來源，數位簽章驗證中…"), false, false)
+        case .unavailable, .missing, nil:
+            if a.meta.verified {
+                (text, ok, full) = (String(localized: "來源已初步確認（沒有收到數位簽章）"), true, false)
+            } else if a.signature == .unavailable {
+                (text, ok, full) = (String(localized: "這支手機無法驗證數位簽章。請以現場廣播與站務人員指示為準。"), false, false)
+            } else {
+                (text, ok, full) = (String(localized: "無法確認來源（沒有收到數位簽章）。請以現場廣播與站務人員指示為準。"), false, false)
+            }
+        }
+    }
+
+    var systemImage: String {
+        full ? "checkmark.shield.fill" : ok ? "shield.lefthalf.filled" : "exclamationmark.shield.fill"
+    }
+}
+
+/// 看板上緊急廣播的驗證狀態
+struct AuthLine: View {
+    let announcement: Announcement
+
+    var body: some View {
+        let s = AuthStatus(announcement)
+        Label(s.text, systemImage: s.systemImage)
+            .font(.footnote.weight(s.ok ? .regular : .semibold))
+            .foregroundStyle(s.full ? Color.green : s.ok ? Color.secondary : Color.red)
+            .contentTransition(.opacity)
+            .animation(.default, value: s.text)
     }
 }
 
