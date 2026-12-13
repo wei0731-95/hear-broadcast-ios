@@ -41,7 +41,8 @@ public enum Lang: String, CaseIterable, Codable, Identifiable, Sendable {
             let code = l.lowercased().split(separator: "-").first.map(String.init) ?? ""
             if let v = Lang(rawValue: code), captionLanguages.contains(v) { return v }
         }
-        return .zh
+        // 與網頁版相同：不支援的手機語言預設英文
+        return .en
     }
 }
 

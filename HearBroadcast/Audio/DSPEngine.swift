@@ -51,8 +51,8 @@ final class DSPEngine {
                 onEvent: { [weak self] e in self.map { s in s.post { s.onEvent?(e) } } },
                 onHop: { [weak self] h in self?.level = (h.score, h.powers, h.offsetHz) },
                 onLock: { [weak self] c in self.map { s in s.post { s.onLock?(c) } } },
-                // 只有合法的協定 v2 封包才算成功、才會鎖定頻段
-                accept: { (try? decodeMessage($0)) != nil })
+                // 只有合法的協定 v3 封包（含緊急廣播的簽章片段）才算成功、才會鎖定頻段
+                accept: { (try? decodePacket($0)) != nil })
         }
     }
 

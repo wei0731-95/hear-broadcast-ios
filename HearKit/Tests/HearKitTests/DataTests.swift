@@ -45,7 +45,7 @@ final class TemplateTests: XCTestCase {
     func testPreferredLanguage() {
         XCTAssertEqual(Lang.preferred(["ja-JP", "en"]), .ja)
         XCTAssertEqual(Lang.preferred(["fr-FR", "en-US"]), .en)
-        XCTAssertEqual(Lang.preferred(["fr"]), .zh)
+        XCTAssertEqual(Lang.preferred(["fr"]), .en)
         // 台語、客語不開放選擇
         XCTAssertEqual(Lang.preferred(["nan-TW", "en"]), .en)
     }
@@ -56,26 +56,26 @@ final class InboxTests: XCTestCase {
         .init(stationId: station, platform: platform, seq: seq, body: .template(packVersion: 1, templateId: id, p1: 0, p2: 0))
     }
 
-    private let meta = { (q: Double) in ReceiveMeta(quality: q, fixed: 0, combined: false, emergency: false) }
+    private let meta = { (q: Double) in ReceiveMeta(quality: q, fixed: 0, combined: false, emergency: false, verified: true) }
 
     func testDedupeWithin30Seconds() {
         let ib = Inbox()
         let t0 = Date()
-        XCTAssertEqual(ib.receive(msg(1, 5), meta: meta(0.8), now: t0).0, .new)
-        XCTAssertEqual(ib.receive(msg(1, 5), meta: meta(0.8), now: t0 + 10).0, .duplicate)
-        XCTAssertEqual(ib.receive(msg(1, 5), meta: meta(0.8), now: t0 + 41).0, .new)
+        XCTAssertEqual(ib.receive(msg(1, 5), meta: meta(0.8), now: t0).status, .new)
+        XCTAssertEqual(ib.receive(msg(1, 5), meta: meta(0.8), now: t0 + 10).status, .duplicate)
+        XCTAssertEqual(ib.receive(msg(1, 5), meta: meta(0.8), now: t0 + 41).status, .new)
         // 兩台站務筆電 seq 撞號、內容不同
-        XCTAssertEqual(ib.receive(msg(1, 5, id: 2), meta: meta(0.8), now: t0 + 42).0, .new)
+        XCTAssertEqual(ib.receive(msg(1, 5, id: 2), meta: meta(0.8), now: t0 + 42).status, .new)
     }
 
     func testPlatformFilterPicksHigherQuality() {
         let ib = Inbox()
         let t0 = Date()
         _ = ib.receive(msg(1, 1), meta: meta(0.9), now: t0)
-        let (_, a) = ib.receive(msg(2, 2), meta: meta(0.4), now: t0 + 1)
+        let a = ib.receive(msg(2, 2), meta: meta(0.4), now: t0 + 1).announcement
         XCTAssertEqual(ib.currentPlatform(t0 + 1), 1)
         XCTAssertEqual(a?.shown, false)
-        let (_, all) = ib.receive(msg(0, 3), meta: meta(0.4), now: t0 + 2)
+        let all = ib.receive(msg(0, 3), meta: meta(0.4), now: t0 + 2).announcement
         XCTAssertEqual(all?.shown, true)
         XCTAssertNil(ib.currentPlatform(t0 + 30))
     }
@@ -83,7 +83,7 @@ final class InboxTests: XCTestCase {
     func testOtherStationIgnored() {
         let ib = Inbox()
         _ = ib.receive(msg(1, 1, station: 1), meta: meta(0.9), now: Date())
-        XCTAssertEqual(ib.receive(msg(1, 2, station: 7), meta: meta(0.9), now: Date()).0, .otherStation)
+        XCTAssertEqual(ib.receive(msg(1, 2, station: 7), meta: meta(0.9), now: Date()).status, .otherStation)
         XCTAssertEqual(ib.otherStation, 7)
     }
 

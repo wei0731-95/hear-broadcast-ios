@@ -81,6 +81,16 @@
         }
       }
     },
+    "⚠ 目前使用展示用的公開金鑰，不具真正的防偽效果。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚠ Currently using public demo keys, which provide no real protection against spoofing."
+          }
+        }
+      }
+    },
     "・%@": {
       "localizations": {
         "en": {
@@ -97,6 +107,16 @@
           "stringUnit": {
             "state": "translated",
             "value": " · Other platform (hidden)"
+          }
+        }
+      }
+    },
+    "・未顯示": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · Not shown"
           }
         }
       }
@@ -157,6 +177,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Source"
+          }
+        }
+      }
+    },
+    "來源已初步確認（沒有收到數位簽章）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source checked (no digital signature received)"
+          }
+        }
+      }
+    },
+    "來源已初步確認，數位簽章驗證中…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source checked; verifying digital signature…"
           }
         }
       }
@@ -391,6 +431,16 @@
         }
       }
     },
+    "尚未驗證來源，數位簽章驗證中…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source not verified yet; verifying digital signature…"
+          }
+        }
+      }
+    },
     "展開接收細節": {
       "localizations": {
         "en": {
@@ -407,6 +457,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Engineering data"
+          }
+        }
+      }
+    },
+    "已改收「%@」的廣播。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now receiving announcements from “%@”."
           }
         }
       }
@@ -441,12 +501,42 @@
         }
       }
     },
+    "已隱藏 %lld 則無法驗證來源的廣播（可能是偽造的，或手機時間不正確）。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hid %lld announcement(s) that could not be verified (possibly fake, or the phone clock is wrong)."
+          }
+        }
+      }
+    },
+    "已驗證：數位簽章正確，確定是車站發出的廣播": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verified: digital signature is valid; this came from the station"
+          }
+        }
+      }
+    },
     "廣播只傳送「模板編號＋參數」，字幕在手機上產生，所以沒有網路也能使用。模板庫有新版時，連上網路就會自動更新。": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Broadcasts carry only a template number and parameters; captions are generated on your phone, so it works without internet. New template packs download automatically when you are online."
+          }
+        }
+      }
+    },
+    "廣播防偽": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Announcement Verification"
           }
         }
       }
@@ -507,6 +597,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The phone generates three high-frequency announcements itself (same modulation as the station side) and feeds them straight into the decoder, without the speaker or microphone. Use it to check that decoding, captions, history, the emergency screen and the Dynamic Island work, or to demo without equipment. After starting, switch to the Listen tab."
+          }
+        }
+      }
+    },
+    "手機自己產生四則高頻廣播訊號（與站務端相同的調變與防偽），直接送進解碼器，不經過喇叭與麥克風：兩則一般廣播、一則沒有令牌的偽造廣播（會被隱藏），以及附數位簽章的緊急廣播。用來確認解碼、驗證、字幕、紀錄、緊急畫面與動態島都正常，也方便沒有器材時展示。開始後請切到「接收」頁。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The phone generates four high-frequency announcements itself (same modulation and verification as the station console) and feeds them straight to the decoder, without speakers or microphone: two regular announcements, one forged announcement without a token (it will be hidden), and an emergency announcement with a digital signature. Use it to check decoding, verification, captions, history, the emergency screen and the Dynamic Island, or to demo without equipment. After starting, switch to the Receive tab."
           }
         }
       }
@@ -671,6 +771,16 @@
         }
       }
     },
+    "收到其他車站（%@）的訊號，已忽略。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Received a signal from another station (%@); ignored."
+          }
+        }
+      }
+    },
     "收到緊急廣播時，每 1.6 秒強烈震動一次，直到按下「我知道了」或停止接收，最多震 5 分鐘。鎖定螢幕時的震動是實驗功能，iOS 不保證每支手機都有效，無效時仍會收到通知。關閉持續震動時，只會震動一次。": {
       "localizations": {
         "en": {
@@ -697,6 +807,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Listening was interrupted by the system (e.g. a call) and will resume automatically."
+          }
+        }
+      }
+    },
+    "改收這個車站": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch to this station"
           }
         }
       }
@@ -778,6 +898,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unknown template #%lld (template pack may need an update)"
+          }
+        }
+      }
+    },
+    "未驗證": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unverified"
           }
         }
       }
@@ -924,12 +1054,32 @@
         }
       }
     },
+    "每則廣播都附有時間槽令牌，手機不用網路就能確認是車站發出的；無法驗證的一般廣播不會顯示。緊急廣播一律顯示，另以數位簽章確認來源。手機時間要與實際時間相差 90 秒以內。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every announcement carries a time-slot token, so the phone can confirm offline that it came from the station; regular announcements that cannot be verified are not shown. Emergency announcements are always shown, and a digital signature confirms their source. The phone clock must be within 90 seconds of the actual time."
+          }
+        }
+      }
+    },
     "沒有任何頻段全部高於噪音 %lld dB：請調高音量、換用高音較好的喇叭，或讓手機靠近一點。": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "No band is entirely %lld dB above the noise. Turn up the volume, use a speaker with better treble, or move the phone closer."
+          }
+        }
+      }
+    },
+    "沒有資料": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No data"
           }
         }
       }
@@ -960,6 +1110,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clear this session"
+          }
+        }
+      }
+    },
+    "無法確認來源（沒有收到數位簽章）。請以現場廣播與站務人員指示為準。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source unconfirmed (no digital signature received). Follow station announcements and staff."
           }
         }
       }
@@ -1020,6 +1180,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Relative dB"
+          }
+        }
+      }
+    },
+    "知道了": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
           }
         }
       }
@@ -1374,6 +1544,16 @@
         }
       }
     },
+    "車站數": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stations"
+          }
+        }
+      }
+    },
     "車站現有的廣播喇叭在播放廣播時，同時送出人耳聽不到的高頻聲波（19.5～20.35 kHz）。手機收到後解碼，即時顯示中文、English、日本語、한국어字幕，讓聽障者與外國旅客也能「看見」廣播。": {
       "localizations": {
         "en": {
@@ -1400,6 +1580,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "End"
+          }
+        }
+      }
+    },
+    "這支手機無法驗證數位簽章。請以現場廣播與站務人員指示為準。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone cannot check the digital signature. Follow station announcements and staff."
           }
         }
       }
@@ -1544,6 +1734,16 @@
         }
       }
     },
+    "防偽資料已過期，無法驗證廣播來源：請連上網路，到「設定」檢查更新。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verification data has expired, so announcements cannot be verified. Connect to the internet and check for updates in Settings."
+          }
+        }
+      }
+    },
     "隱私": {
       "localizations": {
         "en": {
@@ -1610,6 +1810,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Band to display"
+          }
+        }
+      }
+    },
+    "驗證失敗：可能是偽造的廣播。請以現場廣播與站務人員指示為準。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verification failed: this may be a fake announcement. Follow station announcements and staff."
+          }
+        }
+      }
+    },
+    "驗證資料有效到": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verification data valid until"
           }
         }
       }

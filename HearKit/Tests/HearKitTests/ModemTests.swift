@@ -54,19 +54,49 @@ final class ReedSolomonTests: XCTestCase {
 }
 
 final class ProtocolTests: XCTestCase {
+    private let token: [UInt8] = [1, 2, 3, 4, 5, 6, 7, 8]
+
     func testRoundTrip() throws {
-        let t = BroadcastMessage(stationId: 1, platform: 2, seq: 255, body: .template(packVersion: 3, templateId: 4, p1: 5, p2: 6))
-        XCTAssertEqual(try decodeMessage(encodeMessage(t)), t)
-        let x = BroadcastMessage(stationId: 0, platform: 0, seq: 0, body: .text("月台變更 Platform 2"))
+        let t = BroadcastMessage(stationId: 1, platform: 2, seq: 255, body: .template(packVersion: 3, templateId: 4, p1: 5, p2: 6), token: token)
+        let bytes = try encodeMessage(t)
+        XCTAssertEqual(bytes.count, TEMPLATE_BYTES)
+        XCTAssertEqual(bytes[0], 0x31)
+        XCTAssertEqual(Array(bytes.suffix(8)), token)
+        XCTAssertEqual(try decodeMessage(bytes), t)
+        let x = BroadcastMessage(stationId: 0, platform: 0, seq: 0, body: .text("月台變更 Platform 2"), token: token)
         XCTAssertEqual(try decodeMessage(encodeMessage(x)), x)
+        // 文字剛好 36 bytes（12 個中文字）可以，多一個字就不行
+        let max = BroadcastMessage(stationId: 0, platform: 0, seq: 0, body: .text(String(repeating: "字", count: 12)))
+        XCTAssertEqual(try encodeMessage(max).count, DEFAULTS.maxLen)
+        XCTAssertThrowsError(try encodeMessage(.init(stationId: 1, platform: 1, seq: 1, body: .text(String(repeating: "字", count: 13)))))
     }
 
-    func testRejectsInvalid() {
-        XCTAssertThrowsError(try decodeMessage([0x11, 1, 1, 1, 1, 1, 1, 1]))  // 版本 1
-        XCTAssertThrowsError(try decodeMessage([0x21, 1, 16, 1, 1, 1, 1, 1]))  // 月台 16
-        XCTAssertThrowsError(try decodeMessage([0x21, 1, 1, 1, 1, 1, 1]))  // 模板長度 7
-        XCTAssertThrowsError(try decodeMessage([0x22, 1, 1, 1, 0xff, 0xfe]))  // 非法 UTF-8
-        XCTAssertThrowsError(try encodeMessage(.init(stationId: 1, platform: 1, seq: 1, body: .text(String(repeating: "字", count: 15)))))
+    func testSignaturePart() throws {
+        let part = SignaturePart(stationId: 7, seq: 13, part: 1, data: (0..<32).map(UInt8.init))
+        let bytes = try encodeSignaturePart(part)
+        XCTAssertEqual(bytes.count, 36)
+        XCTAssertEqual(try decodePacket(bytes), .signature(part))
+        XCTAssertThrowsError(try decodeMessage(bytes), "簽章片段不是廣播訊息")
+        var bad = bytes
+        bad[3] = 2
+        XCTAssertThrowsError(try decodePacket(bad), "片段編號超出範圍")
+        XCTAssertThrowsError(try decodePacket(Array(bytes.dropLast())), "長度不符")
+    }
+
+    func testRejectsInvalid() throws {
+        let z = [UInt8](repeating: 0, count: 8)
+        XCTAssertThrowsError(try decodePacket([0x11, 1, 1, 1, 1, 1, 1, 1] + z))  // 版本 1
+        XCTAssertThrowsError(try decodePacket([0x31, 1, 16, 1, 1, 1, 1, 1] + z))  // 月台 16
+        XCTAssertThrowsError(try decodePacket([0x31, 1, 1, 1, 1, 1, 1] + z))  // 模板長度 15
+        XCTAssertThrowsError(try decodePacket([0x32, 1, 1, 1, 0xff, 0xfe] + z))  // 非法 UTF-8
+        XCTAssertThrowsError(try decodePacket([0x32, 1, 1, 1] + z))  // 文字是空的
+        XCTAssertThrowsError(try encodeMessage(.init(stationId: 1, platform: 1, seq: 1, body: .template(packVersion: 1, templateId: 1, p1: 0, p2: 0), token: [1, 2])))
+    }
+
+    func testRejectsProtocolV2() {
+        // 舊版 v2 的模板封包（8 bytes、版本 2）：v3 互不相容，一律拒收
+        XCTAssertThrowsError(try decodePacket([0x21, 1, 1, 1, 1, 3, 0, 0]))
+        XCTAssertThrowsError(try decodePacket([0x21, 1, 1, 1, 1, 3, 0, 0] + [UInt8](repeating: 0, count: 8)))
     }
 
     func testNewerPack() {

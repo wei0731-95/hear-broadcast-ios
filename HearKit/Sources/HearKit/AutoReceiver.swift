@@ -119,7 +119,8 @@ public final class AutoReceiver {
         if pending >= 0 {
             let i = pending
             pending = -1
-            let r = receivers.first { $0.cfg == cands[i] } ?? receivers[i]
+            // 掃描中 receivers 與 cands 一一對應（scanAll 依序建立），直接用索引（與網頁版相同）
+            let r = receivers[i]
             r.setFullMode()
             receivers = [r]
             locked = cands[i]

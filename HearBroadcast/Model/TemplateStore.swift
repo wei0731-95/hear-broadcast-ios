@@ -1,4 +1,4 @@
-// 模板庫與站點資料：App 內建一份（離線可用），有網路時到 GitHub Pages 檢查新版。
+// 模板庫、站點資料、防偽信任資料（trust.json）：App 內建一份（離線可用），有網路時到 GitHub Pages 檢查新版。
 
 import Foundation
 import HearKit
@@ -19,6 +19,9 @@ final class TemplateStore {
 
     private(set) var pack: TemplatePack
     private(set) var stations: StationsFile
+    /// 防偽信任資料（各車站公鑰與時間槽錨點）
+    private(set) var trust: TrustStore
+    private(set) var trustSource: Source = .bundled
     private(set) var source: Source = .bundled
     private(set) var lastChecked: Date?
     private(set) var isChecking = false
@@ -36,6 +39,14 @@ final class TemplateStore {
         let bundledStations = try! StationsFile.decode(Data(contentsOf: Bundle.main.url(forResource: "stations", withExtension: "json")!))
         pack = bundledPack
         stations = bundledStations
+        let bundledTrust = try! TrustStore.decode(Data(contentsOf: Bundle.main.url(forResource: "trust", withExtension: "json")!))
+        trust = bundledTrust
+        // 下載過、而且涵蓋得比內建久：使用下載的版本
+        if let t = try? TrustStore.decode(Data(contentsOf: Self.cacheDir.appending(path: "trust.json"))),
+           (t.expiresDay ?? 0) >= (bundledTrust.expiresDay ?? 0) {
+            trust = t
+            trustSource = .downloaded
+        }
         lastChecked = UserDefaults.standard.object(forKey: "data.lastChecked") as? Date
         // 之前下載過、而且不比內建舊：使用下載的版本
         if let p = try? TemplatePack.decode(Data(contentsOf: Self.cacheDir.appending(path: "template-pack.json"))),
@@ -48,6 +59,12 @@ final class TemplateStore {
     }
 
     func station(_ id: Int?) -> Station? { stations.station(id) }
+
+    /// 防偽資料已過期（錨點用完）：所有廣播都會變成無法驗證
+    var trustExpired: Bool { (trust.expiresAt ?? .distantPast) < .now }
+
+    /// 信任資料裡有車站使用展示用的公開金鑰（任何人都能產生「通過驗證」的廣播）
+    var usesDemoKeys: Bool { trust.stations.values.contains { $0.publicKey == DemoKeys.secrets.publicKey } }
 
     /// 檢查線上是否有新版模板庫或站點資料；有就下載並套用
     @discardableResult
@@ -74,6 +91,7 @@ final class TemplateStore {
             } else {
                 result = .upToDate
             }
+            await updateTrust()
             lastChecked = .now
             UserDefaults.standard.set(lastChecked, forKey: "data.lastChecked")
         } catch {
@@ -81,6 +99,15 @@ final class TemplateStore {
         }
         lastResult = result
         return result
+    }
+
+    /// 線上的 trust.json 格式正確、而且和目前的不同（延長期限或換金鑰）：套用。失敗時保留目前的資料。
+    private func updateTrust() async {
+        guard let data = try? await Self.fetch("trust.json"), let t = try? TrustStore.decode(data), t != trust
+        else { return }
+        try? data.write(to: Self.cacheDir.appending(path: "trust.json"), options: .atomic)
+        trust = t
+        trustSource = .downloaded
     }
 
     private static func fetch(_ name: String) async throws -> Data {

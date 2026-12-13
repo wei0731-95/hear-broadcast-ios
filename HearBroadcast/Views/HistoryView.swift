@@ -34,7 +34,7 @@ struct HistoryView: View {
                                 ForEach(g.items) { r in
                                     AnnouncementRow(
                                         msg: r.message, at: r.receivedAt, emergency: r.emergency, shown: r.shown,
-                                        translation: translate(r))
+                                        translation: translate(r), unverified: r.unverified)
                                 }
                                 .onDelete { idx in
                                     for i in idx { context.delete(g.items[i]) }
